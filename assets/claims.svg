@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none" stroke="#22221e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<g transform="translate(135 105) matrix(1 .48 -.82 .55 0 0)">
+<path d="M-63 -83H63V83H-63Z" fill="#21211f" />
+<path d="M-43 -24L15 -24" fill="none" />
+<path d="M-43 -13L40 -13" fill="none" />
+<path d="M-43 -2L40 -2" fill="none" />
+<path d="M-43 9L15 9" fill="none" />
+<path d="M-43 20L40 20" fill="none" />
+<path d="M-43 31L40 31" fill="none" />
+<path d="M-43 42L15 42" fill="none" />
+<path d="M-43 53L40 53" fill="none" />
+<path d="M-43 -61h34v17h-34Z" fill="#21211f" />
+</g>
+<g transform="translate(156 91) matrix(1 .48 -.82 .55 0 0)">
+<path d="M-63 -83H63V83H-63Z" fill="#93b9a7" />
+<path d="M-43 -24L15 -24" fill="none" />
+<path d="M-43 -13L40 -13" fill="none" />
+<path d="M-43 -2L40 -2" fill="none" />
+<path d="M-43 9L15 9" fill="none" />
+<path d="M-43 20L40 20" fill="none" />
+<path d="M-43 31L40 31" fill="none" />
+<path d="M-43 42L15 42" fill="none" />
+<path d="M-43 53L40 53" fill="none" />
+<path d="M-43 -61h34v17h-34Z" fill="#21211f" />
+</g>
+<g transform="translate(177 77) matrix(1 .48 -.82 .55 0 0)">
+<path d="M-63 -83H63V83H-63Z" fill="#fffdf6" />
+<path d="M-43 -24L15 -24" fill="none" />
+<path d="M-43 -13L40 -13" fill="none" />
+<path d="M-43 -2L40 -2" fill="none" />
+<path d="M-43 9L15 9" fill="none" />
+<path d="M-43 20L40 20" fill="none" />
+<path d="M-43 31L40 31" fill="none" />
+<path d="M-43 42L15 42" fill="none" />
+<path d="M-43 53L40 53" fill="none" />
+<path d="M-43 -61h34v17h-34Z" fill="#21211f" />
+</g>
+<path d="M62 105l187 90" fill="none" stroke="#008557" stroke-width="3"/>
+</svg>

@@ -1,0 +1,37 @@
+---
+layout: default
+title: Software & AI Architect
+---
+<section class="wrap hero">
+<div>
+<div class="label identity">Chris Brammer, Ph.D.</div>
+<h1>Software &amp; AI<br>Architect<span>.</span></h1>
+<p>I design and build AI systems for insurance, from document processing to language models that help teams review customer calls.</p>
+<div class="actions"><a class="button primary" href="/writing/claims/">Read the claims series <span aria-hidden="true">→</span></a>
+<button class="button ask"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19 5 24 5Q19 6 19 11Q18 6 14 5Q18 5 19 0"/></svg>Search my work</button></div>
+</div>
+<div class="machine">{% include stack.svg %}</div>
+</section>
+<section class="wrap block reading">
+<div class="row"><h2>Reading paper claims</h2><a href="/writing/claims/">Series guide →</a></div>
+<div class="pair">
+<a href="/writing/claims/from-scan-to-fields.html"><span class="label">CMS-1500 · 6 parts</span><h3>From scan to fields</h3><p>How does a scanner know that eight digits belong to a patient’s insurance ID? Follow the printed lines to find out.</p></a>
+<a href="/writing/claims/reading-the-ub04.html"><span class="label">UB-04 · 6 parts</span><h3>Reading a hospital bill</h3><p>Five services occupy six rows. See how the software keeps each charge with the right service across a blank line.</p></a>
+</div>
+</section>
+<section class="wrap block" id="work">
+<div class="row"><h2>Selected work</h2><a href="/work/">View all work <span>→</span></a></div>
+{% include cards.html %}
+</section>
+<section class="wrap block"><div class="row"><h2>Architecture decisions</h2><a href="/decisions/">All records →</a></div>
+{% for record in site.data.records %}<a class="record" href="/decisions/#{{ record.id }}"><small>{{ record.id }}</small>{{ record.title }}<span>↗</span></a>{% endfor %}
+</section>
+<section class="wrap block"><div class="row"><h2>Research &amp; teaching</h2></div><p>Before I built insurance systems, I coached swimmers. I wanted to know whether a change in technique made someone faster. That question took me from the pool deck to a Ph.D. in human performance.</p>
+<a class="record" href="/topics/lanebias/">Can race splits reveal a pool current?<span>↗</span></a>
+<a class="record" href="/teaching/">Teaching measurement with R at Humboldt State<span>↗</span></a></section>
+{% assign guides = site.pages | where: "layout", "claim" | map: "url" %}
+<script type="application/json" id="guide-links">{{ guides | jsonify }}</script>
+<dialog aria-labelledby="ask-title"><button class="close" aria-label="Close">×</button><h2 id="ask-title">Search my work</h2><p>Search my projects, writing and experience. Matches are excerpts from this site, retrieved in your browser.</p>
+<form><input required type="search" aria-label="Question" placeholder="What have you built with AWS?"><button class="button dark">Search</button></form>
+<div class="examples"><button>How did you save 40 hours?</button><button>How do you evaluate LLMs?</button><button>What did you teach?</button></div>
+<div id="answers" aria-live="polite"></div></dialog>

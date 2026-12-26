@@ -1,0 +1,15 @@
+- title: CallLens
+  category: AI agents
+  type: calls
+  url: /work/calllens/
+  summary: Tracing insurance coaching advice back to the words in a call transcript.
+- title: Paper claims automation
+  category: Computer vision
+  type: claims
+  url: /work/claims/
+  summary: Saving 40 hours of manual work each week with image classification and OCR.
+- title: Real-time lead scoring
+  category: ML infrastructure
+  type: scoring
+  url: /work/scoring/
+  summary: Serving propensity scores through containerized Python services.

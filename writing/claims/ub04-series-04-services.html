@@ -1,18 +1,23 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The missing second row and the $4,260 total · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
-<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
-<main><h1 id="the-missing-second-row-and-the-4260-total">The missing second row and the $4,260 total</h1>
+---
+layout: claim
+permalink: /writing/claims/ub04-series-04-services.html
+section: Writing
+published_at: "2026-12-26T12:47:17-06:00"
+description: "Which line of this hospital bill contains the laboratory charge? If you answered “the second one,” count again using the small numbers printed down the left edge."
+title: "The missing second row and the $4,260 total"
+---
+<h1 id="the-missing-second-row-and-the-4260-total">The missing second row and the $4,260 total</h1>
 
-<p><em>Reading the UB-04 · Part 4 of 6 · 5 minute read</em></p>
+<p class="meta">Reading the UB-04 · Part 4 of 6 · 5 minute read</p>
 
-<p><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></p>
+<p class="previous"><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></p>
 
 <p>Which line of this hospital bill contains the laboratory charge? If you answered “the second one,” count again using the small numbers printed down the left edge.</p>
 
-<p><a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="First six UB-04 detail rows. The second row is blank and the third row has 0300 highlighted beside LABORATORY and 240.00." /></a></p>
-
-<p><em>The laboratory is the second service we can see and the third row on paper. The pharmacy entry is on row 6.</em></p>
+<figure>
+<a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="First six UB-04 detail rows. The second row is blank and the third row has 0300 highlighted beside LABORATORY and 240.00."><span>View full size</span></a>
+<figcaption>The laboratory is the second service we can see and the third row on paper. The pharmacy entry is on row 6.</figcaption>
+</figure>
 
 <p>I moved the pharmacy service from row 2 to row 6 before rendering the synthetic claim. The amount stayed the same. So did the number of services. Only the empty space moved. That gives us a small test with a surprisingly useful property. A reader could get every amount right, produce the right total and still fail the test.</p>
 
@@ -22,6 +27,7 @@
 
 <p>Here are all eight raw fields for our laboratory service. Empty lists are part of the result.</p>
 
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable data table">
 <table>
   <thead>
     <tr>
@@ -73,6 +79,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>Suppose we kept only the five populated strings and assigned them to columns from left to right. The date would land in the procedure column. The empty third cell carries information even though the text engine has nothing to report there.</p>
 
@@ -82,7 +89,7 @@
 
 <p>Take the vertical center, 1,462, and work backward to the reference layout. Our top is at y = 211. The printed width is 3,156 pixels, corresponding to 1,183 reference units.</p>
 
-<pre><code class="language-text">distance below top = (1462 − 211) × 1183 / 3156 ≈ 469 units
+<pre tabindex="0"><code class="language-text">distance below top = (1462 − 211) × 1183 / 3156 ≈ 469 units
 detail table starts at                              408 units
 distance into table                                  61 units
 </code></pre>
@@ -93,6 +100,7 @@ distance into table                                  61 units
 
 <p>The normalizer visits printed rows 1 through 22. For each one, it collects all eight fields before deciding whether the row has any content. Empty rows drop out of the compact list. Each populated record keeps its printed number.</p>
 
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable data table">
 <table>
   <thead>
     <tr>
@@ -141,14 +149,16 @@ distance into table                                  61 units
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>If a reviewer clicks the second result, the viewer needs to jump to printed row 3. In Python that relationship is <code>service_lines[1]["row"] == 3</code>. Using the list position to rebuild the field name would highlight a blank cell.</p>
 
 <h2 id="stop-before-row-23">Stop before row 23</h2>
 
-<p><a class="zoom" href="images/FL47_total.png"><img src="images/FL47_total.png" alt="The orange FL47_total field on row 23 holds 4260.00. The page markers show page 1 of 1." /></a></p>
-
-<p><em>The next line below the total begins a different part of the bill. Look for the same amount in the payer section.</em></p>
+<figure>
+<a class="zoom" href="images/FL47_total.png"><img src="images/FL47_total.png" alt="The orange FL47_total field on row 23 holds 4260.00. The page markers show page 1 of 1."><span>View full size</span></a>
+<figcaption>The next line below the total begins a different part of the bill. Look for the same amount in the payer section.</figcaption>
+</figure>
 
 <p>Row 23 has its own vocabulary. We read <code>0001</code> in <code>FL42_23</code>, two separate strings containing <code>1</code> for page and page count, and <code>061226</code> as the creation date. The total in <code>FL47_total</code> came back as <code>4260.00</code>. Treating that row as another service would double the sum.</p>
 
@@ -156,7 +166,7 @@ distance into table                                  61 units
 
 <p>Here’s an independent check we can run on this one-page result after confirming that every detail amount is present.</p>
 
-<pre><code class="language-python">from decimal import Decimal
+<pre tabindex="0"><code class="language-python">from decimal import Decimal
 
 lines = result["service_lines"]
 assert [line["row"] for line in lines] == [1, 3, 4, 5, 6]
@@ -173,5 +183,3 @@ assert sum(amounts) == Decimal(result["claim"]["total_charges"])
 <hr />
 
 <p>Next — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>
-</main>
-<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

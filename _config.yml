@@ -1,0 +1,35 @@
+title: Chris Brammer
+description: AI architecture, applied machine learning and human performance research by Chris Brammer, Ph.D.
+url: https://brammerc.github.io
+baseurl: ""
+repository: brammerc/brammerc.github.io
+email: brammer.chris@gmail.com
+permalink: /_posts/:year/:month/:day/:title.html
+destination: _preview
+plugins: [jekyll-redirect-from]
+exclude:
+  - _site
+  - _preview
+  - connect/index_WIP.md
+  - topics/suitbias/tech_suits.png
+  - public
+  - font-awesome
+  - archive/Rmd
+  - about/Brammer_CV.pdf
+  - about/Milford_waterfall.jpg
+  - README.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+navigation:
+  Work: /work/
+  Decisions: /decisions/
+  Writing: /archive/
+  About: /about/
+  Résumé: /resume/

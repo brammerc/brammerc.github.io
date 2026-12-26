@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none" stroke="#22221e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M85 50L180 50" fill="none" />
+<path d="M180 50L275 50" fill="none" />
+<path d="M85 50L180 101" fill="none" />
+<path d="M180 50L275 101" fill="none" />
+<path d="M85 50L180 152" fill="none" />
+<path d="M180 50L275 152" fill="none" />
+<path d="M85 101L180 50" fill="none" />
+<path d="M180 101L275 50" fill="none" />
+<path d="M85 101L180 101" fill="none" />
+<path d="M180 101L275 101" fill="none" />
+<path d="M85 101L180 152" fill="none" />
+<path d="M180 101L275 152" fill="none" />
+<path d="M85 152L180 50" fill="none" />
+<path d="M180 152L275 50" fill="none" />
+<path d="M85 152L180 101" fill="none" />
+<path d="M180 152L275 101" fill="none" />
+<path d="M85 152L180 152" fill="none" />
+<path d="M180 152L275 152" fill="none" />
+<path d="M85 56.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M85 56.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M85 56.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+<path d="M85 107.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M85 107.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M85 107.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+<path d="M85 158.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M85 158.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M85 158.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+<path d="M180 56.5l-23 -11.5v13l23 11.5Z" fill="#7664df" />
+<path d="M180 56.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M180 56.5l23 -11.5-23 -11.5-23 11.5Z" fill="#9183e5" />
+<path d="M180 107.5l-23 -11.5v13l23 11.5Z" fill="#7664df" />
+<path d="M180 107.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M180 107.5l23 -11.5-23 -11.5-23 11.5Z" fill="#9183e5" />
+<path d="M180 158.5l-23 -11.5v13l23 11.5Z" fill="#7664df" />
+<path d="M180 158.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M180 158.5l23 -11.5-23 -11.5-23 11.5Z" fill="#9183e5" />
+<path d="M275 56.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M275 56.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M275 56.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+<path d="M275 107.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M275 107.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M275 107.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+<path d="M275 158.5l-23 -11.5v13l23 11.5Z" fill="#bab6df" />
+<path d="M275 158.5l23 -11.5v13l-23 11.5Z" fill="#21211f" />
+<path d="M275 158.5l23 -11.5-23 -11.5-23 11.5Z" fill="#fffdf6" />
+</svg>

@@ -1,14 +1,21 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reading a hospital bill one field at a time · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
-<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
-<main><h1 id="reading-a-hospital-bill-one-field-at-a-time">Reading a hospital bill one field at a time</h1>
+---
+layout: claim
+permalink: /writing/claims/reading-the-ub04.html
+section: Writing
+published_at: "2026-12-26T12:47:17-06:00"
+description: "The hospital typed five services onto this page. The last one sits on line six. Before looking at the amounts, see if you can find the missing line."
+title: "Reading a hospital bill one field at a time"
+---
+<h1 id="reading-a-hospital-bill-one-field-at-a-time">Reading a hospital bill one field at a time</h1>
 
-<p><em>A six-part guide to the UB-04 · 5–6 minutes per article</em></p>
+<p class="meta">A six-part guide to the UB-04 · 5–6 minutes per article</p>
 
 <p>The hospital typed five services onto this page. The last one sits on line six. Before looking at the amounts, see if you can find the missing line.</p>
 
-<p><a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="The UB-04 service table with an empty second row between the room charge and laboratory service." /></a></p>
+<figure>
+<a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="The UB-04 service table with an empty second row between the room charge and laboratory service."><span>View full size</span></a>
+<figcaption>The laboratory service stays on line three, even though it is the second service on the bill.</figcaption>
+</figure>
 
 <p>This is a synthetic institutional claim. I used the project’s sample entries and a <a href="https://www.bcbsnc.com/content/dam/bcbsnc/pdf/providers/forms-documents/ub04.pdf">blank UB-04</a>, moving the pharmacy entry from row 2 to row 6. The renderer places type independently of the extraction grid. That gives us an answer key before the reader ever sees the page.</p>
 
@@ -27,12 +34,13 @@
 
 <h2 id="what-the-reader-found">What the reader found</h2>
 
-<p><a class="zoom" href="images/FL03a.png"><img src="images/FL03a.png" alt="The patient control number 00079126 selected near the top of the synthetic UB-04." /></a></p>
+<figure>
+<a class="zoom" href="images/FL03a.png"><img src="images/FL03a.png" alt="The patient control number 00079126 selected near the top of the synthetic UB-04."><span>View full size</span></a>
+<figcaption>The leading zeros are part of the account number. The medical record number occupies a separate box below it.</figcaption>
+</figure>
 
 <p>The first pass preserved the account number <code>00079126</code>, kept the five services on rows 1, 3, 4, 5 and 6, and read the total as <code>4260.00</code>. It also mistook a capital I for the digit 1. The articles show what happened to both the correct readings and the mistakes.</p>
 
 <p>I ran the grayscale page through the local Python and Tesseract worker with the reference tables available and optional model voting off. The viewer screenshots show the selected regions. The close-ups pair the printed page with the actual OCR input. Tilt and stretch experiments in part 1 use copies of the original. The field counts in part 6 describe the level page alone.</p>
 
 <p>The <a href="claimlens-aws.html">AWS architecture walkthrough</a> shows how the same reader fits into the interactive demo. The cloud demo uses its own sample presets. All names and numbers here are fictional, and these examples illustrate extraction rather than billing guidance.</p>
-</main>
-<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

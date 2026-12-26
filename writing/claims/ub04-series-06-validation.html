@@ -1,26 +1,32 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When a plausible code needs a second look · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
-<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
-<main><h1 id="when-a-plausible-code-needs-a-second-look">When a plausible code needs a second look</h1>
+---
+layout: claim
+permalink: /writing/claims/ub04-series-06-validation.html
+section: Writing
+published_at: "2026-12-26T12:47:17-06:00"
+description: "Read the first three characters in the orange rectangle. Is that a capital I or the digit 1 at the beginning? Now look one band lower, in the admitting diagnosis. Is the second character a letter O or a zero?"
+title: "When a plausible code needs a second look"
+---
+<h1 id="when-a-plausible-code-needs-a-second-look">When a plausible code needs a second look</h1>
 
-<p><em>Reading the UB-04 · Part 6 of 6 · 5 minute read</em></p>
+<p class="meta">Reading the UB-04 · Part 6 of 6 · 5 minute read</p>
 
-<p><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>
+<p class="previous"><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>
 
 <p>Read the first three characters in the orange rectangle. Is that a capital I or the digit 1 at the beginning? Now look one band lower, in the admitting diagnosis. Is the second character a letter O or a zero?</p>
 
-<p><a class="zoom" href="images/FL67A.png"><img src="images/FL67A.png" alt="UB-04 diagnosis section with FL67A highlighted beside the principal diagnosis and separate Y indicators." /></a></p>
-
-<p><em>The orange highlight covers the diagnosis. The narrow cell immediately to its right holds a separate indicator. At lower right, the attending provider has a different identifier from the billing provider.</em></p>
+<figure>
+<a class="zoom" href="images/FL67A.png"><img src="images/FL67A.png" alt="UB-04 diagnosis section with FL67A highlighted beside the principal diagnosis and separate Y indicators."><span>View full size</span></a>
+<figcaption>The orange highlight covers the diagnosis. The narrow cell immediately to its right holds a separate indicator. At lower right, the attending provider has a different identifier from the billing provider.</figcaption>
+</figure>
 
 <p>We can settle both questions for this page. We have the synthetic entries that went into the renderer. The more interesting question is what the reader could establish without seeing those answers.</p>
 
 <h2 id="start-with-the-evidence-on-paper">Start with the evidence on paper</h2>
 
-<p><a class="zoom" href="images/codes.png"><img src="images/codes.png" alt="The printed diagnoses I10 and R0602 above the prepared OCR image. The first pass reported 110 and RO602." /></a></p>
-
-<p><em>The upper image shows the printed boxes. The lower one shows the corresponding input to the text engine. The black strokes in the two versions are remarkably similar.</em></p>
+<figure>
+<a class="zoom" href="images/codes.png"><img src="images/codes.png" alt="The printed diagnoses I10 and R0602 above the prepared OCR image. The first pass reported 110 and RO602."><span>View full size</span></a>
+<figcaption>The upper image shows the printed boxes. The lower one shows the corresponding input to the text engine. The black strokes in the two versions are remarkably similar.</figcaption>
+</figure>
 
 <p>The principal diagnosis came back as <code>J189</code>. Its neighbor, the additional diagnosis in FL67A, came back as <code>110</code>. The original begins with a capital I. Lower down, Tesseract returned <code>RO602</code> where we typed <code>R0602</code>.</p>
 
@@ -32,6 +38,7 @@
 
 <p>I ran the same synthetic image twice. The first run had no local reference files available. In the second I mounted the project’s code tables read-only. Both runs used the same OCR engine, with optional language-model voting disabled.</p>
 
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable data table">
 <table>
   <thead>
     <tr>
@@ -68,6 +75,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>The first run gives us an important distinction. A lookup that couldn’t be performed tells us nothing about whether the value exists in the table. The code checker also limits a table to its configured period. It reports the same reason when a reference is missing or the date falls outside that period.</p>
 
@@ -83,7 +91,7 @@
 
 <p>Here’s the relevant portion of the recorded event.</p>
 
-<pre><code class="language-json">{
+<pre tabindex="0"><code class="language-json">{
   "field": "FL67A",
   "reason": "invalid_diagnosis",
   "original": "110",
@@ -99,6 +107,7 @@
 
 <p>We populated 86 of 419 regions. To compare each one, I joined the OCR tokens with a single space and flattened the line breaks in the typed sample. I preserved the leading space inside the member ID token from <a href="ub04-series-05-payers.html">part 5</a>. Here’s the result for the run with local tables.</p>
 
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable data table">
 <table>
   <thead>
     <tr>
@@ -121,6 +130,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>Two indicator rereads fixed FL15 and FL17. Three mismatches remained. The audit asked for four manual checks because the taxonomy code matched the typed value yet still had a low-confidence reading. A review flag and a known mismatch measure different things.</p>
 
@@ -135,5 +145,3 @@
 <hr />
 
 <p><a href="reading-the-ub04.html">Return to the series introduction</a></p>
-</main>
-<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

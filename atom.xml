@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Chris Brammer — Writing</title><id>{{ '/' | absolute_url }}</id>
+<link href="{{ '/atom.xml' | absolute_url }}" rel="self"/>
+<updated>{{ site.time | date_to_xmlschema }}</updated><author><name>Chris Brammer</name></author>
+{% assign guides = site.pages | where: "layout", "claim" | sort: "url" %}
+{% for guide in guides %}{% unless guide.hub %}
+<entry>
+  <title>{{ guide.title | xml_escape }}</title>
+  <id>{{ guide.url | absolute_url }}</id>
+  <link href="{{ guide.url | absolute_url }}"/>
+  <updated>{{ guide.published_at }}</updated>
+  <summary>{{ guide.description | xml_escape }}</summary>
+</entry>
+{% endunless %}{% endfor %}
+{% for post in site.posts %}<entry><title>{{ post.title | xml_escape }}</title><id>{{ post.url | absolute_url }}</id><link href="{{ post.url | absolute_url }}"/><updated>{{ post.date | date_to_xmlschema }}</updated><summary>{{ post.description | xml_escape }}</summary></entry>{% endfor %}
+</feed>

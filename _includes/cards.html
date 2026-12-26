@@ -1,0 +1,4 @@
+<div class="grid">{% for entry in site.data.features %}
+<a class="card" href="{{ entry.url | relative_url }}"><div class="art {{ entry.type }}"><img alt="" src="/assets/{{ entry.type }}.svg"><span aria-hidden="true">↗</span></div>
+<div class="label">{{ entry.category }}</div><h3>{{ entry.title }}</h3><p>{{ entry.summary }}</p></a>
+{% endfor %}</div>

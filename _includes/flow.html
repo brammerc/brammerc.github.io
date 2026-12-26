@@ -1,0 +1,6 @@
+<div class="flow">
+<div class="nodes" role="group" aria-label="Explore the workflow">
+{% for node in page.flow %}<button type="button" data-note="{{ node[1] | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ node[0] }}</button>{% unless forloop.last %}<span aria-hidden="true">→</span>{% endunless %}{% endfor %}
+</div>
+<p aria-live="polite">{{ page.flow.first[1] }}</p>
+</div>

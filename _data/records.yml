@@ -1,0 +1,18 @@
+- id: ADR-001
+  title: Which extractors need the whole call?
+  context: Sending the complete transcript to every model repeats input tokens. Trimming every request could hide a disclosure made several minutes before a sale.
+  decision: In the transcript analytics project, I keep the full masked call for summary and compliance. A planner sends relevant segments to optional extractors and routes harder tasks to a separate model tier.
+  consequence: A missed topic can now become a missed finding. Replay calls with objections that span segment boundaries and compare against a full-context run. Count omitted findings alongside input tokens and elapsed time.
+  url: /work/calllens/
+- id: ADR-002
+  title: Give coaching a fixed evidence source
+  context: A second model reading the original transcript could disagree with the analytics model about what the representative did. A reviewer would then have two accounts of the same call.
+  decision: I pass a versioned analytics result to the coaching workflow. It validates evidence references and applies a compliance check before generating a practice plan.
+  consequence: The coach inherits upstream omissions. When an observation is missing, correct the extraction and replay the handoff. A valid reference still needs a reviewer to check whether it supports the advice.
+  url: /work/calllens/
+- id: ADR-003
+  title: Separate lead attributes from scoring
+  context: Embedding attribute calculations in a single prediction endpoint would simplify deployment. It would also make it harder to isolate an input change when a score shifts.
+  decision: For lead scoring at Physicians Mutual, I separated attribute delivery from model scoring and packaged the Python services in Docker.
+  consequence: The extra boundary adds a failure point. To diagnose a change, replay a fixed input against both model versions, then compare the attributes calculated for the original lead.
+  url: /work/scoring/

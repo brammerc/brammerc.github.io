@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | relative_url }}" title="Writing">
+<script defer src="{{ '/assets/site.js' | relative_url }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="{{ '/' | relative_url }}"><svg width="36" height="38" viewBox="0 0 36 38" aria-hidden="true"><path d="M1 26l17 9 17-9v-5l-17 9-17-9M1 18l17 9 17-9v-5l-17 9-17-9"/><path fill="#308076" d="M1 10l17 9 17-9-17-9Z"/></svg>Chris Brammer</a>
+<button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">☰</button>
+<nav id="navigation" aria-label="Main">{% for item in site.navigation %}<a href="{{ item[1] | relative_url }}"{% if page.url contains item[1] or item[0] == page.section %} aria-current="page"{% endif %}>{{ item[0] }}</a>{% endfor %}</nav>
+<a class="button dark" href="{{ '/connect/' | relative_url }}">Get in touch <span>↗</span></a>
+</div></header>
+<main id="main" tabindex="-1">{{ content }}</main>
+<footer class="wrap"><a href="{{ '/' | relative_url }}">Chris Brammer, Ph.D.</a><a href="/teaching/">Teaching</a><a href="https://github.com/brammerc">GitHub ↗</a><a href="/connect/">Contact ↗</a></footer>
+</body></html>
