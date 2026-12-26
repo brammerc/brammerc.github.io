@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two payers, one patient and a hidden space · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="two-payers-one-patient-and-a-hidden-space">Two payers, one patient and a hidden space</h1>
+
+<p><em>Reading the UB-04 · Part 5 of 6 · 5 minute read</em></p>
+
+<p><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-04-services.html">The missing second row and the $4,260 total</a></p>
+
+<p>Start at the orange rectangle in the picture. Now find the payer associated with that identifier. How did you get there?</p>
+
+<p><a class="zoom" href="images/FL60A.png"><img src="images/FL60A.png" alt="Payer rows on a UB-04 with Medicare Part A and Lakeview Supplement above two insured rows. The first insured ID is highlighted." /></a></p>
+
+<p><em>The orange box is FL60A. Look up several lines and to the left for FL50A. The two fields share a letter even though they sit in different bands.</em></p>
+
+<p>The name beside the identifier is MORRIS, ARTHUR J. That name appears twice in the insured section. It also appears near the top of the claim. Matching on the name gives us several possibilities. We need the little letter printed beside the row.</p>
+
+<p>This part of the UB-04 is a good place to study two ways an extractor can lose information. It can forget which entries belong together. It can also tidy up a string so effectively that the person looking at it has no idea why the software asked for help.</p>
+
+<h2 id="read-the-letter-as-part-of-the-address">Read the letter as part of the address</h2>
+
+<p>The upper band starts with the payer name in locator 50. The insured name and identifier appear lower down in locators 58 and 60. Each band has positions A, B and C. The field map uses the same suffix across those bands.</p>
+
+<p>Here are selected readings from the synthetic claim. I’ve joined words with spaces for this first look and trimmed the outside edges.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Printed row</th>
+      <th>Payer</th>
+      <th>Insured</th>
+      <th>Insured ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>MEDICARE PART A</td>
+      <td>MORRIS, ARTHUR J</td>
+      <td><code>2MN7AK3TG52</code></td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>LAKEVIEW SUPPLEMENT</td>
+      <td>MORRIS, ARTHUR J</td>
+      <td><code>MS007314</code></td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>Empty</td>
+      <td>Empty</td>
+      <td>Empty</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Consider a hypothetical smudge that makes the first insured ID unreadable. If we build a list of nonempty payers and a separate list of nonempty IDs, we end up with two names and one ID. Pairing the lists by position assigns the supplement ID to Medicare.</p>
+
+<p>We can avoid that error by collecting all the A fields together before asking whether row A has any content. An empty A identifier stays beside the A payer. The B identifier remains on its own row.</p>
+
+<h2 id="which-values-belong-to-the-whole-claim">Which values belong to the whole claim?</h2>
+
+<p>The grouping function builds the repeated payer records from locators 50 through 65. There’s an intentional exception. Find the billing provider number <code>1234567893</code> on the right side of the picture. It sits above the stack of provider ID boxes, in FL56.</p>
+
+<p>There’s only one FL56. The grouping code leaves it out of the lettered records. The normalizer uses it for the shared <code>provider_npi</code> field. A different provider number appears farther down in the attending provider area, so a search for any ten digits on the page could easily pick the wrong one.</p>
+
+<p>The same grouping idea works in smaller spaces. Our occurrence pair is <code>FL31a_code = ["11"]</code> and <code>FL31a_date = ["060626"]</code>. Our value pair is <code>FL39a_code = ["80"]</code> and <code>FL39a_amount = ["2"]</code>. Both carry a lowercase a. They belong to different groups, so the letter alone would be an incomplete address.</p>
+
+<h2 id="look-at-the-string-a-second-time">Look at the string a second time</h2>
+
+<p>Remember the trimming I did for the table? Here’s what the page reader actually returned, with the quotation marks in place.</p>
+
+<pre><code class="language-json">{
+  "FL60A": [" 2MN7AK3TG52"],
+  "FL60B": ["MS007314"]
+}
+</code></pre>
+
+<p>There’s one space between the opening quote and the first digit in FL60A. I didn’t type it into the sample. It’s easy to overlook on a screen and impossible to spot by counting the visible letters on the original form.</p>
+
+<p>The OCR wrapper uses a trimmed copy of the text to decide whether a word is empty. It keeps the original text of surviving words. Here’s a small way to make that distinction visible when inspecting the result.</p>
+
+<pre><code class="language-python">raw = result["form_fields"]["FL60A"][0]
+member = result["claim"]["member_id"]
+print(repr(raw), len(raw))
+print(repr(member), len(member))
+# ' 2MN7AK3TG52' 12
+# '2MN7AK3TG52' 11
+</code></pre>
+
+<p>The shared claim summary joins the tokens and calls <code>strip()</code>. It uses row A for the member ID. That’s why the summary agrees exactly with our typed value while the raw field differs by one character.</p>
+
+<h2 id="why-did-a-matching-id-get-flagged">Why did a matching ID get flagged?</h2>
+
+<p>The validation pass runs before the summary is built. Our A payer begins with MEDICARE PART, so the validator applies the project’s Medicare identifier check to FL60A. The initial pattern requires exactly eleven letters or digits. A leading space fails that test before the more detailed position checks even begin.</p>
+
+<p>The audit therefore contains a manual event for <code>FL60A</code> with reason <code>malformed_code</code>. The checked token still has its space. The polished summary is useful for display, but a reviewer who sees only the summary will struggle to reproduce the flag.</p>
+
+<p>Try a second thought experiment. Replace the first zero in the supplement ID with the letter O. Trimming won’t help. Converting every O to a zero would make an assumption about the identifier that we haven’t established. For a reviewer, seeing the original crop and the exact string side by side is much more useful than a silent substitution.</p>
+
+<h2 id="pick-the-right-output-for-the-question">Pick the right output for the question</h2>
+
+<p>When I want to know which payer goes with an ID, I look at <code>repeated.payers</code> and its printed row keys. When I want to compare a typed value with what Tesseract returned, I go to <code>form_fields</code>. When I want to explain a flag, I read <code>field_audit</code> alongside the checked value.</p>
+
+<p>That last habit becomes especially useful near the diagnosis section. There, two strings have the right length, no stray spaces and a plausible appearance. Each differs from the printed entry by a single character.</p>
+
+<hr />
+
+<p>Next — <a href="ub04-series-06-validation.html">When a plausible code needs a second look</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

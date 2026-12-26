@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How eight digits get a field name · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="how-eight-digits-get-a-field-name">How eight digits get a field name</h1>
+
+<p><em>From scan to fields · Part 4 of 6 · 5 minute read</em></p>
+
+<p><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-03-scale.html">One ruler for 68 fields</a></p>
+
+<p>Read the lower panel first. You can probably make out all eight digits. Can you say what they mean without looking at the upper panel?</p>
+
+<p><a class="zoom" href="images/word.png"><img src="images/word.png" alt="Box 1a before and after red removal. The lower panel shows the measured word rectangle and its center at 2224.5, 856." /></a></p>
+
+<p><em>The two panels cover the same part of the page. The green rectangle and dot are annotations drawn from Tesseract’s measurements. The green dot is the center of the word box.</em></p>
+
+<p>The lower panel is close to what we want the text reader to see. We’ve deliberately erased the caption that would tell a person how to interpret the digits. We can afford to do that because <a href="scan-series-03-scale.html">the previous step</a> already recorded where the caption’s field lives.</p>
+
+<p>The essential trick is to keep the two pictures in register. A point on the clean page must still refer to the same place on the printed page.</p>
+
+<h2 id="give-the-red-printing-a-different-job">Give the red printing a different job</h2>
+
+<p>For alignment we wanted sharp, continuous printed lines. For reading we’d prefer a plain background. A color scan gives us an inexpensive way to get both views.</p>
+
+<p>Think about a bright red stroke. It reflects plenty of red light. White paper does too. Black type reflects very little. If we inspect only the red component, the red stroke looks much more like its background than the black type does.</p>
+
+<p>The color cleanup function takes a copy of channel 2 in OpenCV’s blue, green, red ordering. It pushes values above 180 to white and values below 150 to black. Intermediate values keep their intensity. Here’s a small experiment with invented pixels.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pixel</th>
+      <th style="text-align: right">Blue</th>
+      <th style="text-align: right">Green</th>
+      <th style="text-align: right">Red</th>
+      <th style="text-align: right">Output intensity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Paper</td>
+      <td style="text-align: right">248</td>
+      <td style="text-align: right">248</td>
+      <td style="text-align: right">248</td>
+      <td style="text-align: right">255</td>
+    </tr>
+    <tr>
+      <td>Red rule</td>
+      <td style="text-align: right">45</td>
+      <td style="text-align: right">52</td>
+      <td style="text-align: right">235</td>
+      <td style="text-align: right">255</td>
+    </tr>
+    <tr>
+      <td>Dark digit</td>
+      <td style="text-align: right">32</td>
+      <td style="text-align: right">31</td>
+      <td style="text-align: right">35</td>
+      <td style="text-align: right">0</td>
+    </tr>
+    <tr>
+      <td>Faint edge</td>
+      <td style="text-align: right">164</td>
+      <td style="text-align: right">164</td>
+      <td style="text-align: right">164</td>
+      <td style="text-align: right">164</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Try changing the red rule’s last component to 135. It survives as black. Conversely, an entry written in bright red could disappear. Color separation depends on the actual scan. A form that looks reddish on screen can still leave plenty of stray marks.</p>
+
+<h2 id="what-if-the-scan-is-gray">What if the scan is gray?</h2>
+
+<p>On a grayscale HCFA page we’ve lost the channel difference. We still know something about shape. Printed rules tend to run much farther in a straight line than the strokes in a digit.</p>
+
+<p>The grayscale cleaner uses a local threshold to identify ink, then builds two masks with the opening operation from <a href="scan-series-02-origin.html">part 2</a>. At our scale, the horizontal strip is about 123 pixels long and the vertical one about 99 pixels. The cleaner subtracts the surviving long strokes from the ink and flips the result back to dark text on white.</p>
+
+<p>A digit touching a rule deserves a close look. Some pixels belong to both. Subtracting the line may take a piece of the digit with it. The UB-04 reader has additional work to do in its small cells, including removing caption areas and suppressing thin fragments near the borders.</p>
+
+<p>In all three cases the output still covers the page. Cropping each field and laying the pieces end to end would destroy the simple correspondence we need next.</p>
+
+<h2 id="read-one-row-of-tesseract-output">Read one row of Tesseract output</h2>
+
+<p>The OCR wrapper asks Tesseract for a table of words. It uses page segmentation mode 6, which treats the image as a single uniform block of text. Each nonempty word comes back with coordinates. Here’s the row we care about from the synthetic color page, with just five columns shown.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Text</th>
+      <th style="text-align: right">Left</th>
+      <th style="text-align: right">Top</th>
+      <th style="text-align: right">Width</th>
+      <th style="text-align: right">Height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>00123456</code></td>
+      <td style="text-align: right">2,130</td>
+      <td style="text-align: right">840</td>
+      <td style="text-align: right">189</td>
+      <td style="text-align: right">32</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The text column is explicitly read as a string. If a table reader converted the value to the integer 123456, no amount of geometric precision could tell us how many zeros to put back.</p>
+
+<p>Take half the width and height and add them to the upper-left corner. Then undo the translation and scaling we used to draw the field.</p>
+
+<pre><code class="language-text">center x = 2130 + 189 / 2 = 2224.5
+center y =  840 +  32 / 2 =  856
+
+grid x = (2224.5 − 426) / 2714 ≈ 0.6627
+grid y = ( 856   − 770) / 2714 ≈ 0.0317
+</code></pre>
+
+<p>Box 1a starts at x ≈ 0.6173 and y = 0. Its lower edge is at y ≈ 0.0420. Both coordinates fit. The HCFA reader appends the original string to the list for <code>pol_nb</code>.</p>
+
+<h2 id="what-happens-on-a-boundary">What happens on a boundary?</h2>
+
+<p>The reader includes the left and top edges and excludes the right and bottom edges. Picture two rectangles that meet exactly at x = 500. A center at 499.5 belongs to the left one. A center at 500 belongs to the right one. Keeping that half pixel from our odd word width can matter.</p>
+
+<p>The reader tests each rectangle independently. A gap between regions can leave a word unassigned. Overlapping regions can both accept it. And a single rectangle can collect several words, as happens with <code>["EXAMPLE,", "ROBIN"]</code> in the patient name box.</p>
+
+<p>Here’s a quick way to see the limit of the method. Draw one rectangle around the procedure and its charge in box 24. Put a dot at its center. The dot may land in a completely empty column between the two entries. If OCR handed us that rectangle as one word, the grid would have only one point to classify.</p>
+
+<p>The next problem is subtler. Sometimes the point is exactly right and the text still tells us very little. Our Medicare selection came back from Tesseract as <code>Xx</code>. How did those two letters become one answer?</p>
+
+<hr />
+
+<p>Next — <a href="scan-series-05-services.html">Reading an X and keeping a service row together</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

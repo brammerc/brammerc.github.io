@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading a hospital bill one field at a time · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="reading-a-hospital-bill-one-field-at-a-time">Reading a hospital bill one field at a time</h1>
+
+<p><em>A six-part guide to the UB-04 · 5–6 minutes per article</em></p>
+
+<p>The hospital typed five services onto this page. The last one sits on line six. Before looking at the amounts, see if you can find the missing line.</p>
+
+<p><a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="The UB-04 service table with an empty second row between the room charge and laboratory service." /></a></p>
+
+<p>This is a synthetic institutional claim. I used the project’s sample entries and a <a href="https://www.bcbsnc.com/content/dam/bcbsnc/pdf/providers/forms-documents/ub04.pdf">blank UB-04</a>, moving the pharmacy entry from row 2 to row 6. The renderer places type independently of the extraction grid. That gives us an answer key before the reader ever sees the page.</p>
+
+<p>If you followed the <a href="from-scan-to-fields.html">CMS-1500 series</a>, you’ve seen how a word gets a field name. The hospital form adds a second question. Which words belong together when the page contains several services, two payers and more than one provider?</p>
+
+<h2 id="follow-the-page">Follow the page</h2>
+
+<ol>
+  <li><a href="ub04-series-01-layout.html">How a service table gives away the form</a></li>
+  <li><a href="ub04-series-02-grid.html">Why 419 boxes fit on one ruler</a></li>
+  <li><a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></li>
+  <li><a href="ub04-series-04-services.html">The missing second row and the $4,260 total</a></li>
+  <li><a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></li>
+  <li><a href="ub04-series-06-validation.html">When a plausible code needs a second look</a></li>
+</ol>
+
+<h2 id="what-the-reader-found">What the reader found</h2>
+
+<p><a class="zoom" href="images/FL03a.png"><img src="images/FL03a.png" alt="The patient control number 00079126 selected near the top of the synthetic UB-04." /></a></p>
+
+<p>The first pass preserved the account number <code>00079126</code>, kept the five services on rows 1, 3, 4, 5 and 6, and read the total as <code>4260.00</code>. It also mistook a capital I for the digit 1. The articles show what happened to both the correct readings and the mistakes.</p>
+
+<p>I ran the grayscale page through the local Python and Tesseract worker with the reference tables available and optional model voting off. The viewer screenshots show the selected regions. The close-ups pair the printed page with the actual OCR input. Tilt and stretch experiments in part 1 use copies of the original. The field counts in part 6 describe the level page alone.</p>
+
+<p>The <a href="claimlens-aws.html">AWS architecture walkthrough</a> shows how the same reader fits into the interactive demo. The cloud demo uses its own sample presets. All names and numbers here are fictional, and these examples illustrate extraction rather than billing guidance.</p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

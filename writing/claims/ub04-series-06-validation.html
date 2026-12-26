@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a plausible code needs a second look · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="when-a-plausible-code-needs-a-second-look">When a plausible code needs a second look</h1>
+
+<p><em>Reading the UB-04 · Part 6 of 6 · 5 minute read</em></p>
+
+<p><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>
+
+<p>Read the first three characters in the orange rectangle. Is that a capital I or the digit 1 at the beginning? Now look one band lower, in the admitting diagnosis. Is the second character a letter O or a zero?</p>
+
+<p><a class="zoom" href="images/FL67A.png"><img src="images/FL67A.png" alt="UB-04 diagnosis section with FL67A highlighted beside the principal diagnosis and separate Y indicators." /></a></p>
+
+<p><em>The orange highlight covers the diagnosis. The narrow cell immediately to its right holds a separate indicator. At lower right, the attending provider has a different identifier from the billing provider.</em></p>
+
+<p>We can settle both questions for this page. We have the synthetic entries that went into the renderer. The more interesting question is what the reader could establish without seeing those answers.</p>
+
+<h2 id="start-with-the-evidence-on-paper">Start with the evidence on paper</h2>
+
+<p><a class="zoom" href="images/codes.png"><img src="images/codes.png" alt="The printed diagnoses I10 and R0602 above the prepared OCR image. The first pass reported 110 and RO602." /></a></p>
+
+<p><em>The upper image shows the printed boxes. The lower one shows the corresponding input to the text engine. The black strokes in the two versions are remarkably similar.</em></p>
+
+<p>The principal diagnosis came back as <code>J189</code>. Its neighbor, the additional diagnosis in FL67A, came back as <code>110</code>. The original begins with a capital I. Lower down, Tesseract returned <code>RO602</code> where we typed <code>R0602</code>.</p>
+
+<p>Both present-on-admission indicators came back as <code>Y</code>. Each has a field of its own. At reference scale the grid builder sets aside the last 14 units of each diagnosis slot for that indicator. That gives us about 37 pixels on this page. Combining a diagnosis with the Y beside it would create a different string and a different validation problem.</p>
+
+<p>The two errors we actually saw are substitutions inside the intended cells. Shifting the whole grid to the left would change which pixels reach the reader without giving us a reason to prefer one character over another.</p>
+
+<h2 id="what-can-a-reference-table-establish">What can a reference table establish?</h2>
+
+<p>I ran the same synthetic image twice. The first run had no local reference files available. In the second I mounted the project’s code tables read-only. Both runs used the same OCR engine, with optional language-model voting disabled.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>First pass</th>
+      <th>Without local tables</th>
+      <th>With local tables</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FL67</td>
+      <td><code>J189</code></td>
+      <td>Reference unavailable</td>
+      <td>No code flag</td>
+    </tr>
+    <tr>
+      <td>FL67A</td>
+      <td><code>110</code></td>
+      <td>Reference unavailable</td>
+      <td>Candidate <code>I10</code></td>
+    </tr>
+    <tr>
+      <td>FL69</td>
+      <td><code>RO602</code></td>
+      <td>Reference unavailable</td>
+      <td>Candidate <code>R0602</code></td>
+    </tr>
+    <tr>
+      <td>FL81a_code</td>
+      <td><code>282N00000X</code></td>
+      <td>Reference unavailable</td>
+      <td>Low OCR confidence</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The first run gives us an important distinction. A lookup that couldn’t be performed tells us nothing about whether the value exists in the table. The code checker also limits a table to its configured period. It reports the same reason when a reference is missing or the date falls outside that period.</p>
+
+<p>For this UB-04 the validator uses the statement end date, <code>061026</code>, to select the period. The local diagnosis lookup could run on the second pass. The characters returned by OCR stayed exactly the same.</p>
+
+<h2 id="build-a-small-set-of-alternatives">Build a small set of alternatives</h2>
+
+<p>The checker has a short list of visual confusions. For example, a 1 might be an I or an L, and an O might be a zero. It tries changing one character at a time and checks each result against the applicable reference.</p>
+
+<p>Take <code>110</code>. Changing the first character gives <code>I10</code> and <code>L10</code>. Changing the second gives <code>1I0</code> and <code>1L0</code>. Finally, changing the zero gives <code>11O</code>. Only one of these alternatives survived the lookup in our run.</p>
+
+<p>There’s an important qualification to the word <em>only</em>. The search considered a small number of single-character changes. It didn’t examine every possible transcription. Two damaged characters or a missing character could place the original outside that search entirely.</p>
+
+<p>Here’s the relevant portion of the recorded event.</p>
+
+<pre><code class="language-json">{
+  "field": "FL67A",
+  "reason": "invalid_diagnosis",
+  "original": "110",
+  "status": "manual",
+  "candidate": "I10",
+  "vote": "disabled"
+}
+</code></pre>
+
+<p>The proposed correction agrees with the typed example. The checked field still contains <code>110</code>. When scoring this run, I count that as a transcription error and a useful review suggestion. Counting the proposed answer as a successful correction would overstate what reached the output.</p>
+
+<h2 id="count-the-page-three-ways">Count the page three ways</h2>
+
+<p>We populated 86 of 419 regions. To compare each one, I joined the OCR tokens with a single space and flattened the line breaks in the typed sample. I preserved the leading space inside the member ID token from <a href="ub04-series-05-payers.html">part 5</a>. Here’s the result for the run with local tables.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th style="text-align: right">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Populated regions matching on the first pass</td>
+      <td style="text-align: right">81 of 86</td>
+    </tr>
+    <tr>
+      <td>Populated regions matching after validation</td>
+      <td style="text-align: right">83 of 86</td>
+    </tr>
+    <tr>
+      <td>Empty regions that picked up unexpected text</td>
+      <td style="text-align: right">0 of 333</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Two indicator rereads fixed FL15 and FL17. Three mismatches remained. The audit asked for four manual checks because the taxonomy code matched the typed value yet still had a low-confidence reading. A review flag and a known mismatch measure different things.</p>
+
+<p>If we counted all the empty cells as successes, the first result would become 414 of 419. That fraction looks reassuring even though the reader made exactly the same five mistakes. Reporting populated fields and unexpected text separately makes the experiment much easier to interpret.</p>
+
+<h2 id="follow-the-flag-to-the-person-reviewing-the-page">Follow the flag to the person reviewing the page</h2>
+
+<p>The normalized page returned an empty <code>issues</code> list. The four manual events live in <code>field_audit</code>. The batch runner looks for those events separately and adds a field review entry to the review report. Checking only the summary would miss them.</p>
+
+<p>This was one clean synthetic page with known entries. The numbers describe this example. They can’t tell us how the reader performs across different scanners, fonts or hospitals. What we can take away is a repeatable test. Keep the printed entry, raw reading, checked value and review decision together. Then ask which of those four things changed when you improved the reader.</p>
+
+<hr />
+
+<p><a href="reading-the-ub04.html">Return to the series introduction</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One ruler for 68 fields · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="one-ruler-for-68-fields">One ruler for 68 fields</h1>
+
+<p><em>From scan to fields · Part 3 of 6 · 5 minute read</em></p>
+
+<p><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-02-origin.html">Which line is the top of the form?</a></p>
+
+<p>Scroll from box 1a at the top of the claim to box 33a at the bottom. Watch the left edge of the orange rectangle. It comes back in exactly the same horizontal position.</p>
+
+<p><a class="zoom" href="images/pol_nb.png"><img src="images/pol_nb.png" alt="The insured ID in box 1a starts at the main divider near the right of the first row." /></a></p>
+
+<p><a class="zoom" href="images/bill_prov_npi.png"><img src="images/bill_prov_npi.png" alt="Billing provider ID 1234567893 in box 33a starts at that same divider, several rows below account 000731." /></a></p>
+
+<p><em>The selected boxes share a left edge. The billing provider ID gets less than half the horizontal space and a shallower row.</em></p>
+
+<p>If you had to store the locations of these two fields, you could write down the pixel coordinates from the screenshots. That would work beautifully until someone changed the zoom. The same problem comes up when a scanner changes resolution or adds a white margin.</p>
+
+<p>The HCFA grid stores something more durable. Each distance is a fraction of the length of the top printed rule. Once you know how to read one row of the file, you can draw all 68 regions.</p>
+
+<h2 id="start-with-a-ruler-you-can-see">Start with a ruler you can see</h2>
+
+<p>In <a href="scan-series-02-origin.html">part 2</a> we found the left end of the top rule at (426, 770) and measured 2,714 pixels between the endpoints. Think of cutting a paper strip to that length. Mark the ends zero and one. You can slide the strip along the form or turn it vertically without changing the distance between those marks.</p>
+
+<p>Here are the two entries behind the screenshots, rounded to six decimal places.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th style="text-align: right">Left</th>
+      <th style="text-align: right">Top</th>
+      <th style="text-align: right">Width</th>
+      <th style="text-align: right">Height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>pol_nb</code></td>
+      <td style="text-align: right">0.617316</td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">0.383197</td>
+      <td style="text-align: right">0.042008</td>
+    </tr>
+    <tr>
+      <td><code>bill_prov_npi</code></td>
+      <td style="text-align: right">0.617316</td>
+      <td style="text-align: right">1.132172</td>
+      <td style="text-align: right">0.144980</td>
+      <td style="text-align: right">0.025615</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The first two numbers in each row tell us where to put the upper-left corner. The last two tell us how far to extend the box. A position needs a starting point. A length already measures the distance between two points.</p>
+
+<p>Here’s the entire calculation used to place a rectangle in the overlay viewer, written with descriptive names.</p>
+
+<pre><code class="language-python">left = origin_x + scale * field.x_rel
+top = origin_y + scale * field.y_rel
+width = scale * field.w_rel
+height = scale * field.h_rel
+</code></pre>
+
+<p>Substitute the values for box 1a. We move 1,675.4 pixels to the right from 426 and stay at y = 770. The rectangle extends about 1,040 pixels across and 114 pixels down. Its left edge lands at roughly 2,101, just where the detector expected a major divider.</p>
+
+<p>Try the second row yourself. The small height is a useful check on the arithmetic. If your box ends up hundreds of pixels tall, check whether you accidentally added the origin to a length.</p>
+
+<h2 id="how-can-a-fraction-exceed-one">How can a fraction exceed one?</h2>
+
+<p>Box 33a begins 1.132172 ruler lengths below the top. Lay the strip vertically once. That brings us to y = 3,484. We still need another 0.132172 lengths, roughly 359 pixels. The field begins near y = 3,843 and ends near 3,912.</p>
+
+<p>The actual word box for <code>1234567893</code> on this page begins at y = 3,876 and is 32 pixels tall. Its center is at 3,892. We have about 20 pixels to spare between the center and the bottom boundary. That’s a more useful way to think about alignment than asking whether the entire page looks straight.</p>
+
+<p>What if we underestimated the printed width by 1%? The predicted top of box 1a stays at 770 because its vertical offset is zero. The top of box 33a shifts upward by about 31 pixels. Its bottom moves up by a similar amount. Our word center now falls below the box, even though the top row may still look convincing.</p>
+
+<h2 id="separate-a-new-margin-from-a-new-resolution">Separate a new margin from a new resolution</h2>
+
+<p>Suppose someone adds 80 white pixels on the left and 40 at the top. The origin moves to (506, 810). The printed width stays at 2,714. Every field moves by exactly the same amount and keeps its size.</p>
+
+<p>Now imagine doubling every pixel dimension of the original page, including the margins. The origin becomes (852, 1,540). The scale becomes 5,428. The left edge of box 1a moves to about 4,203 and the box grows to roughly 2,080 pixels wide.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Change to the original</th>
+      <th>Origin</th>
+      <th style="text-align: right">Printed width</th>
+      <th style="text-align: right">Box 1a height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>None</td>
+      <td>(426, 770)</td>
+      <td style="text-align: right">2,714</td>
+      <td style="text-align: right">114 px</td>
+    </tr>
+    <tr>
+      <td>Add margins</td>
+      <td>(506, 810)</td>
+      <td style="text-align: right">2,714</td>
+      <td style="text-align: right">114 px</td>
+    </tr>
+    <tr>
+      <td>Double resolution</td>
+      <td>(852, 1,540)</td>
+      <td style="text-align: right">5,428</td>
+      <td style="text-align: right">228 px</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This is why using the full image width would cause trouble. Adding a margin would silently change our estimate of every box size.</p>
+
+<h2 id="when-the-ruler-stretches-in-one-direction">When the ruler stretches in one direction</h2>
+
+<p>The single-ruler calculation assumes that a distance on paper scales equally in both directions. A vertically stretched scan breaks that assumption. For UB-04 pages the detector has another measurement available. It can compare the observed distance between the top and bottom rules with the height predicted by the reference layout.</p>
+
+<p>Imagine a printed width of 2,366 pixels. That’s twice the reference width of 1,183, so we expect a height of 3,024. If we measure 3,054, the vertical stretch factor is roughly 1.0099. The detector divides vertical distances from the top rule by that factor. The top stays put while the bottom moves up 30 pixels. The HCFA path has no equivalent stretch correction.</p>
+
+<p>One last experiment will take us into the next post. Pick the middle of any word in either screenshot. Subtract the printed origin from that point and divide both distances by the printed width, using measurements from the same image throughout. You’ve just run the drawing calculation backward. The answer tells us where to look in the grid for the word’s name.</p>
+
+<hr />
+
+<p>Next — <a href="scan-series-04-words.html">How eight digits get a field name</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a service table gives away the form · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="how-a-service-table-gives-away-the-form">How a service table gives away the form</h1>
+
+<p><em>Reading the UB-04 · Part 1 of 6 · 5 minute read</em></p>
+
+<p><a href="reading-the-ub04.html">Series introduction</a></p>
+
+<p>Put a finger on the left edge of the first service line. Trace it across the page until you reach the charge. In the top picture, follow the green guide instead of following the print. Do you end up in the same row?</p>
+
+<p><a class="zoom" href="images/tilt-guide.png"><img src="images/tilt-guide.png" alt="The same service table tilted clockwise and level. A horizontal guide crosses the tilted table and follows the level one." /></a></p>
+
+<p><em>The first image is a deliberately tilted copy of the synthetic claim. The second is the aligned level sample. The guide sits at the top of the first detail row on the level page.</em></p>
+
+<p>On a UB-04, skipping a row is surprisingly easy. Our synthetic hospital bill packs 22 detail rows into the space between the column headings and the totals. Each row measures about 64 pixels high on the full scan. The table runs 3,156 pixels across.</p>
+
+<p>A one-degree tilt over that distance gives a drop of about 55 pixels. By the far edge we’ve traveled almost a full row vertically. The digits in the charge can still look perfectly crisp. The difficulty is deciding which service earned them.</p>
+
+<h2 id="try-a-controlled-experiment">Try a controlled experiment</h2>
+
+<p>I made three versions of the same page. The first came straight from the form renderer. I rotated a copy one degree clockwise and made another copy 1.5% taller without changing its width. I gave the layout detector each image without telling it which form to expect.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Input</th>
+      <th style="text-align: right">Detected correction</th>
+      <th>Top-left rule intersection</th>
+      <th style="text-align: right">Printed width</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original</td>
+      <td style="text-align: right">0°</td>
+      <td>(195, 211)</td>
+      <td style="text-align: right">3,156 px</td>
+    </tr>
+    <tr>
+      <td>Clockwise copy</td>
+      <td style="text-align: right">0.9963°</td>
+      <td>(195, 211)</td>
+      <td style="text-align: right">3,156 px</td>
+    </tr>
+    <tr>
+      <td>Taller copy</td>
+      <td style="text-align: right">0°</td>
+      <td>(195, 214)</td>
+      <td style="text-align: right">3,156 px</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All three came back as UB-04. What did the detector see that survived both changes? To answer that, we need to separate the direction of a line from its position.</p>
+
+<h2 id="estimate-the-direction-first">Estimate the direction first</h2>
+
+<p>A line that moves 500 pixels to the right and nine pixels down makes an angle of about 1.03 degrees with the horizontal. We can measure that angle even if both ends of the line lie in the middle of the form. That lets us start without knowing which corner belongs to the table.</p>
+
+<p>The detector reduces a grayscale working copy to at most 1,400 pixels wide. It finds edges, then uses a probabilistic Hough transform to collect straight segments. A segment must span at least 30% of the working width in length. A second test keeps the rise small relative to the horizontal run. That leaves the long, nearly horizontal strokes.</p>
+
+<p>Each segment contributes an angle. The median gives the proposed correction. Short bits of lettering rarely make it into this calculation, and a few unusual angles have little influence on the middle value. Once the magnitude exceeds 0.05 degrees, the detector rotates the full scan.</p>
+
+<p>This explains the clockwise copy. Now consider the taller one. All the horizontal lines stayed horizontal. No rotation will restore the original distance between them.</p>
+
+<h2 id="look-for-the-tables-outline">Look for the table’s outline</h2>
+
+<p>The detector makes a mask of dark ink and removes short strokes with long, thin filters. It can now list horizontal and vertical rules separately. On the original scan the first long horizontal rule starts at x = 195 and ends at x = 3,351. Let’s treat it as a possible top edge.</p>
+
+<p>The UB-04 reference layout measures 1,183 units across and 1,512 down. At our proposed width, one reference unit spans about 2.668 pixels horizontally. The detector looks near the expected bottom for a closing rule. Each plausible bottom gives a vertical scale of its own.</p>
+
+<p>For the winning fit, these are three landmarks in the original image before vertical correction.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Landmark</th>
+      <th style="text-align: right">Reference distance below top</th>
+      <th style="text-align: right">Measured y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Outer top</td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">211</td>
+    </tr>
+    <tr>
+      <td>Start of detail lines</td>
+      <td style="text-align: right">408</td>
+      <td style="text-align: right">1,296</td>
+    </tr>
+    <tr>
+      <td>End of detail lines</td>
+      <td style="text-align: right">936</td>
+      <td style="text-align: right">2,704</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Subtract the last two measurements. The difference is 1,408 pixels. Divide by 22 and there’s our 64-pixel row. A detector can use that large span even when individual rows are distinguished by light shading.</p>
+
+<h2 id="would-a-spreadsheet-fool-it">Would a spreadsheet fool it?</h2>
+
+<p>A spreadsheet might have long rows at regular intervals. It would also have to put its vertical lines in some very particular places. Here are the nine long vertical strokes the detector found across the service table, in pixels from the left of the image.</p>
+
+<pre><code class="language-text">196   376   1334   1910   2180   2487   2871   3250   3350
+</code></pre>
+
+<p>The first gap is 180 pixels. The next is 958. Look at the narrow revenue code column and the broad description column in the picture. That difference in width gives us useful evidence about the page, even with every entry erased.</p>
+
+<p>The detector checks nine expected verticals and 20 expected horizontal positions. Both table boundaries must match, along with at least six expected verticals. It averages the fraction of matching positions in each direction. In our experiment the UB-04 scored 1.0 on all three images. The HCFA detector found no qualifying anchor and scored zero.</p>
+
+<h2 id="what-a-perfect-score-leaves-open">What a perfect score leaves open</h2>
+
+<p>The taller copy earned the same score because the detector fitted vertical spacing independently. Its measured vertical scale was about 1.01346 times its horizontal scale. Even the level original had a small discrepancy, with a ratio of 0.99859. The ratio describes the printed rules we found, so it includes the original page’s small departure from the reference.</p>
+
+<p>The detector can now rescale vertical distances while keeping the top fixed. We’ll see exactly how in the next article. For now, notice what we haven’t used. No hospital name, patient number or amount entered the score. We could erase every typed digit and still have strong evidence about which form we’re holding.</p>
+
+<hr />
+
+<p>Next — <a href="ub04-series-02-grid.html">Why 419 boxes fit on one ruler</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>

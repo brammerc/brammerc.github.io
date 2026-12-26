@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing second row and the $4,260 total · Chris Brammer</title><link rel="stylesheet" href="reading.css"></head>
+<body><header><a href="/">Chris Brammer</a><a href="index.html">ClaimLens</a></header>
+<main><h1 id="the-missing-second-row-and-the-4260-total">The missing second row and the $4,260 total</h1>
+
+<p><em>Reading the UB-04 · Part 4 of 6 · 5 minute read</em></p>
+
+<p><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></p>
+
+<p>Which line of this hospital bill contains the laboratory charge? If you answered “the second one,” count again using the small numbers printed down the left edge.</p>
+
+<p><a class="zoom" href="images/FL42_03.png"><img src="images/FL42_03.png" alt="First six UB-04 detail rows. The second row is blank and the third row has 0300 highlighted beside LABORATORY and 240.00." /></a></p>
+
+<p><em>The laboratory is the second service we can see and the third row on paper. The pharmacy entry is on row 6.</em></p>
+
+<p>I moved the pharmacy service from row 2 to row 6 before rendering the synthetic claim. The amount stayed the same. So did the number of services. Only the empty space moved. That gives us a small test with a surprisingly useful property. A reader could get every amount right, produce the right total and still fail the test.</p>
+
+<h2 id="follow-a-single-row-across-eight-columns">Follow a single row across eight columns</h2>
+
+<p>The UB-04 assigns a locator to each column of the service table. The reader adds a two-digit row number. So <code>FL42_03</code> means the revenue code column on the third printed line, and <code>FL47_03</code> means the charge on that very same line.</p>
+
+<p>Here are all eight raw fields for our laboratory service. Empty lists are part of the result.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Meaning</th>
+      <th>OCR tokens</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>FL42_03</code></td>
+      <td>Revenue code</td>
+      <td><code>["0300"]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL43_03</code></td>
+      <td>Description</td>
+      <td><code>["LABORATORY"]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL44_03</code></td>
+      <td>Procedure or rate</td>
+      <td><code>[]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL45_03</code></td>
+      <td>Service date</td>
+      <td><code>["060826"]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL46_03</code></td>
+      <td>Units</td>
+      <td><code>["2"]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL47_03</code></td>
+      <td>Charge</td>
+      <td><code>["240.00"]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL48_03</code></td>
+      <td>Noncovered charge</td>
+      <td><code>[]</code></td>
+    </tr>
+    <tr>
+      <td><code>FL49_03</code></td>
+      <td>Reserved</td>
+      <td><code>[]</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Suppose we kept only the five populated strings and assigned them to columns from left to right. The date would land in the procedure column. The empty third cell carries information even though the text engine has nothing to report there.</p>
+
+<h2 id="how-far-apart-can-two-related-words-be">How far apart can two related words be?</h2>
+
+<p>Tesseract put the revenue code at x = 222 with width 93. The charge starts at x = 2,649 with width 130. Their centers are 2,445.5 pixels apart. Both word boxes start at y = 1,446 and stand 32 pixels high.</p>
+
+<p>Take the vertical center, 1,462, and work backward to the reference layout. Our top is at y = 211. The printed width is 3,156 pixels, corresponding to 1,183 reference units.</p>
+
+<pre><code class="language-text">distance below top = (1462 − 211) × 1183 / 3156 ≈ 469 units
+detail table starts at                              408 units
+distance into table                                  61 units
+</code></pre>
+
+<p>Each row is 24 units high. The first 48 units cover rows 1 and 2. Both words sit about 13 units into row 3. They could have slightly different baselines and still belong together. The field reader tests their centers against the individual rectangles, so they don’t even need to share a Tesseract line number.</p>
+
+<h2 id="keep-the-original-address-when-simplifying-the-output">Keep the original address when simplifying the output</h2>
+
+<p>The normalizer visits printed rows 1 through 22. For each one, it collects all eight fields before deciding whether the row has any content. Empty rows drop out of the compact list. Each populated record keeps its printed number.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: right">Position in output</th>
+      <th style="text-align: right">Printed row</th>
+      <th>Revenue</th>
+      <th>Description</th>
+      <th style="text-align: right">Charge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right">1</td>
+      <td style="text-align: right">1</td>
+      <td>0120</td>
+      <td>SEMI PRIVATE ROOM</td>
+      <td style="text-align: right">2800.00</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">3</td>
+      <td>0300</td>
+      <td>LABORATORY</td>
+      <td style="text-align: right">240.00</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">3</td>
+      <td style="text-align: right">4</td>
+      <td>0320</td>
+      <td>CHEST RADIOLOGY</td>
+      <td style="text-align: right">185.00</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">4</td>
+      <td style="text-align: right">5</td>
+      <td>0450</td>
+      <td>EMERGENCY ROOM</td>
+      <td style="text-align: right">720.00</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">5</td>
+      <td style="text-align: right">6</td>
+      <td>0250</td>
+      <td>PHARMACY</td>
+      <td style="text-align: right">315.00</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If a reviewer clicks the second result, the viewer needs to jump to printed row 3. In Python that relationship is <code>service_lines[1]["row"] == 3</code>. Using the list position to rebuild the field name would highlight a blank cell.</p>
+
+<h2 id="stop-before-row-23">Stop before row 23</h2>
+
+<p><a class="zoom" href="images/FL47_total.png"><img src="images/FL47_total.png" alt="The orange FL47_total field on row 23 holds 4260.00. The page markers show page 1 of 1." /></a></p>
+
+<p><em>The next line below the total begins a different part of the bill. Look for the same amount in the payer section.</em></p>
+
+<p>Row 23 has its own vocabulary. We read <code>0001</code> in <code>FL42_23</code>, two separate strings containing <code>1</code> for page and page count, and <code>061226</code> as the creation date. The total in <code>FL47_total</code> came back as <code>4260.00</code>. Treating that row as another service would double the sum.</p>
+
+<p>The amount parser accepts a decimal point or a space before two cents digits. A printed cents divider sometimes leaves a gap. An undivided <code>426000</code> would produce an ambiguous amount issue because the reader has no separator to anchor the decimal.</p>
+
+<p>Here’s an independent check we can run on this one-page result after confirming that every detail amount is present.</p>
+
+<pre><code class="language-python">from decimal import Decimal
+
+lines = result["service_lines"]
+assert [line["row"] for line in lines] == [1, 3, 4, 5, 6]
+amounts = [Decimal(line["charges"]) for line in lines]
+assert sum(amounts) == Decimal(result["claim"]["total_charges"])
+</code></pre>
+
+<p>Both checks pass. The sum is 4,260.00. These are checks on our example, separate from the normalizer’s job of producing the list.</p>
+
+<p>Try swapping the laboratory and pharmacy amounts. Both assertions would still pass. To catch that change, compare each charge against its expected printed row as well. When we evaluate an extractor, a correct total and a correct row count can conceal a surprisingly consequential pairing mistake.</p>
+
+<p>The next section of the form gives us the same problem with letters. Our two payers each have an insured name and an ID, and the corresponding entries sit several lines apart.</p>
+
+<hr />
+
+<p>Next — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>
+</main>
+<footer><a href="index.html">All articles</a><a href="from-scan-to-fields.html">CMS-1500</a><a href="reading-the-ub04.html">UB-04</a><a href="claimlens-aws.html">AWS</a></footer></body></html>
