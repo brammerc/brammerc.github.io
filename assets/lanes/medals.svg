@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" font-family="Arial,sans-serif"><title>Each dot is one medal. Lanes 1–3 won one, lane 4 won six, lane 5 won six and lanes 6–8 won eleven.</title><rect width="500" height="350" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Barcelona  ·  All 24 sprint medals</text>
+<text x="69" y="96" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Lanes 1–3</text>
+<circle cx="146" cy="90" r="9" fill="#9c4218"/>
+<text x="428" y="96" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">1</text>
+<text x="69" y="144" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Lane 4</text>
+<circle cx="146" cy="138" r="9" fill="#10645d"/>
+<circle cx="167" cy="138" r="9" fill="#10645d"/>
+<circle cx="188" cy="138" r="9" fill="#10645d"/>
+<circle cx="209" cy="138" r="9" fill="#10645d"/>
+<circle cx="230" cy="138" r="9" fill="#10645d"/>
+<circle cx="251" cy="138" r="9" fill="#10645d"/>
+<text x="428" y="144" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">6</text>
+<text x="69" y="192" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Lane 5</text>
+<circle cx="146" cy="186" r="9" fill="#10645d"/>
+<circle cx="167" cy="186" r="9" fill="#10645d"/>
+<circle cx="188" cy="186" r="9" fill="#10645d"/>
+<circle cx="209" cy="186" r="9" fill="#10645d"/>
+<circle cx="230" cy="186" r="9" fill="#10645d"/>
+<circle cx="251" cy="186" r="9" fill="#10645d"/>
+<text x="428" y="192" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">6</text>
+<text x="69" y="240" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Lanes 6–8</text>
+<circle cx="146" cy="234" r="9" fill="#9c4218"/>
+<circle cx="167" cy="234" r="9" fill="#9c4218"/>
+<circle cx="188" cy="234" r="9" fill="#9c4218"/>
+<circle cx="209" cy="234" r="9" fill="#9c4218"/>
+<circle cx="230" cy="234" r="9" fill="#9c4218"/>
+<circle cx="251" cy="234" r="9" fill="#9c4218"/>
+<circle cx="272" cy="234" r="9" fill="#9c4218"/>
+<circle cx="293" cy="234" r="9" fill="#9c4218"/>
+<circle cx="314" cy="234" r="9" fill="#9c4218"/>
+<circle cx="335" cy="234" r="9" fill="#9c4218"/>
+<circle cx="356" cy="234" r="9" fill="#9c4218"/>
+<text x="428" y="240" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">11</text>
+<rect x="24" y="161" width="452" height="2" fill="#739999"/>
+<text x="250" y="290" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Lanes 1–4     1 + 6 = 7</text>
+<text x="250" y="327" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Lanes 5–8     6 + 11 = 17</text></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375" font-family="Arial,sans-serif"><title>Lanes 1 through 8 receive qualifiers 7, 5, 3, 1, 2, 4, 6 and 8. In qualifying order the medals go to lanes 4, 5 and 3.</title><rect width="500" height="375" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">If the finalists finished as seeded</text>
+<text x="65" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Lane</text>
+<text x="228" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Semifinal rank</text>
+<text x="404" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Medal</text>
+<rect x="25" y="96" width="450" height="32" fill="#def0ec"/>
+<text x="65" y="118" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">1</text>
+<text x="228" y="118" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">7</text>
+<rect x="25" y="130" width="450" height="32" fill="#def0ec"/>
+<text x="65" y="152" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">2</text>
+<text x="228" y="152" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">5</text>
+<rect x="25" y="164" width="450" height="32" fill="#def0ec"/>
+<text x="65" y="186" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">3</text>
+<text x="228" y="186" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">3</text>
+<text x="404" y="186" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Bronze</text>
+<rect x="25" y="198" width="450" height="32" fill="#def0ec"/>
+<text x="65" y="220" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">4</text>
+<text x="228" y="220" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">1</text>
+<text x="404" y="220" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Gold</text>
+<rect x="25" y="232" width="450" height="32" fill="#fae8db"/>
+<text x="65" y="254" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">5</text>
+<text x="228" y="254" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">2</text>
+<text x="404" y="254" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Silver</text>
+<rect x="25" y="266" width="450" height="32" fill="#fae8db"/>
+<text x="65" y="288" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">6</text>
+<text x="228" y="288" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">4</text>
+<rect x="25" y="300" width="450" height="32" fill="#fae8db"/>
+<text x="65" y="322" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">7</text>
+<text x="228" y="322" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">6</text>
+<rect x="25" y="334" width="450" height="32" fill="#fae8db"/>
+<text x="65" y="356" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">8</text>
+<text x="228" y="356" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">8</text></svg>

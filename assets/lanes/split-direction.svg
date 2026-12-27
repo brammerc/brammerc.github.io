@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 428" font-family="Arial,sans-serif"><title>In the 1500, lanes 1 through 4 averaged faster trips out and lanes 5 through 8 faster returns. The gap was largest outside.</title><rect width="500" height="428" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Barcelona  ·  Faster direction by lane</text>
+<text x="48" y="77" font-size="18" font-weight="700" fill="#153b3b" text-anchor="middle">Lane</text>
+<text x="184" y="77" font-size="18" font-weight="700" fill="#153b3b" text-anchor="middle">Away from finish</text>
+<text x="384" y="77" font-size="18" font-weight="700" fill="#153b3b" text-anchor="middle">Toward finish</text>
+<text x="48" y="115" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">1</text>
+<rect x="90" y="96" width="380" height="26" fill="#def0ec"/>
+<rect x="142" y="107" width="94" height="4" fill="#9c4218"/>
+<path d="M132 109l10 -8v16Z" fill="#9c4218"/>
+<text x="48" y="147" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">2</text>
+<rect x="90" y="128" width="380" height="26" fill="#def0ec"/>
+<rect x="142" y="139" width="94" height="4" fill="#9c4218"/>
+<path d="M132 141l10 -8v16Z" fill="#9c4218"/>
+<text x="48" y="179" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">3</text>
+<rect x="90" y="160" width="380" height="26" fill="#def0ec"/>
+<rect x="142" y="171" width="94" height="4" fill="#9c4218"/>
+<path d="M132 173l10 -8v16Z" fill="#9c4218"/>
+<text x="48" y="211" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">4</text>
+<rect x="90" y="192" width="380" height="26" fill="#def0ec"/>
+<rect x="142" y="203" width="94" height="4" fill="#9c4218"/>
+<path d="M132 205l10 -8v16Z" fill="#9c4218"/>
+<text x="48" y="243" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">5</text>
+<rect x="90" y="224" width="380" height="26" fill="#def0ec"/>
+<rect x="332" y="235" width="94" height="4" fill="#10645d"/>
+<path d="M436 237l-10 -8v16Z" fill="#10645d"/>
+<text x="48" y="275" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">6</text>
+<rect x="90" y="256" width="380" height="26" fill="#def0ec"/>
+<rect x="332" y="267" width="94" height="4" fill="#10645d"/>
+<path d="M436 269l-10 -8v16Z" fill="#10645d"/>
+<text x="48" y="307" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">7</text>
+<rect x="90" y="288" width="380" height="26" fill="#def0ec"/>
+<rect x="332" y="299" width="94" height="4" fill="#10645d"/>
+<path d="M436 301l-10 -8v16Z" fill="#10645d"/>
+<text x="48" y="339" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">8</text>
+<rect x="90" y="320" width="380" height="26" fill="#def0ec"/>
+<rect x="332" y="331" width="94" height="4" fill="#10645d"/>
+<path d="M436 333l-10 -8v16Z" fill="#10645d"/>
+<text x="250" y="376" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Average gap per 50 meters</text>
+<text x="250" y="408" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Lanes 1 and 8 ≈ 0.5 s   ·   Lanes 4 and 5 ≈ 0.1 s</text></svg>

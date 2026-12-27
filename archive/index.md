@@ -16,14 +16,16 @@ For my engineering writing, start with the [architecture decision records](/deci
 
 I started Swim Performance Analytics to share the methods and questions behind my work in sport.
 
+- [Lane Bias in Elite-Level Swimming · All six essays](/topics/lanebias/#series)
 - [The problem of pool currents]({{ '/topics/lanebias/introduction.html' | relative_url }})
 - [The bodysuit problem]({{ '/topics/suitbias/introduction.html' | relative_url }})
 
 ## Article archive
 
-{% for post in site.posts %}
+{% for post in site.posts %}{% unless post.series == "Lane Bias in Elite-Level Swimming" %}
 [{{ post.title }}]({{ post.url | relative_url }}) · {{ post.date | date: "%B %d, %Y" }}  
 {{ post.description }}
+{% endunless %}
 {% endfor %}
 
 ## Selected publications

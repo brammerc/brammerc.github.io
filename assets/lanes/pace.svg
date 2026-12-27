@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 402" font-family="Arial,sans-serif"><title>Each length takes a tenth longer. The same 31.1-second return looks slow beside 31.0 and fast beside 31.2.</title><rect width="500" height="402" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Was 31.1 seconds fast or slow?</text>
+<text x="78" y="278" font-size="18" font-weight="400" fill="#153b3b" text-anchor="middle">Length 3</text>
+<text x="78" y="305" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Down</text>
+<path d="M78 83l115 51" stroke="#10645d" stroke-width="3"/>
+<circle cx="78" cy="83" r="6" fill="#10645d"/>
+<text x="78" y="66" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">31.0 s</text>
+<text x="193" y="278" font-size="18" font-weight="400" fill="#153b3b" text-anchor="middle">Length 4</text>
+<text x="193" y="305" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Back</text>
+<path d="M193 134l115 51" stroke="#10645d" stroke-width="3"/>
+<circle cx="193" cy="134" r="10" fill="#9c4218"/>
+<text x="193" y="117" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">31.1 s</text>
+<text x="308" y="278" font-size="18" font-weight="400" fill="#153b3b" text-anchor="middle">Length 5</text>
+<text x="308" y="305" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Down</text>
+<path d="M308 185l115 51" stroke="#10645d" stroke-width="3"/>
+<circle cx="308" cy="185" r="6" fill="#10645d"/>
+<text x="308" y="168" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">31.2 s</text>
+<text x="423" y="278" font-size="18" font-weight="400" fill="#153b3b" text-anchor="middle">Length 6</text>
+<text x="423" y="305" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Back</text>
+<circle cx="423" cy="236" r="6" fill="#10645d"/>
+<text x="423" y="219" font-size="20" font-weight="700" fill="#153b3b" text-anchor="middle">31.3 s</text>
+<text x="250" y="350" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Length 4 took 0.1 s longer than length 3</text>
+<text x="250" y="378" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">and 0.1 s less than length 5.</text></svg>

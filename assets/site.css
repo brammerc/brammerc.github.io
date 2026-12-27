@@ -146,3 +146,11 @@ td code{white-space:nowrap}
   .record small{width:100%}
 }
 @media print{.chapters,.previous,.zoom span{display:none}figure{break-inside:avoid}}
+
+.series table{font-variant-numeric:tabular-nums}
+.series th{background:#e4f1ed}
+.series figure img{display:block;margin:auto}
+@media(max-width:540px){
+  .series table{font-size:.875rem;overflow-wrap:anywhere}
+  .series th,.series td{padding:.45rem .2rem}
+}

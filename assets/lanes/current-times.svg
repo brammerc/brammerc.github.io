@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 342" font-family="Arial,sans-serif"><title>With a 5 cm/s current the swimmer takes 21.53 seconds, compared with 22.00 in still water and 22.49 against it.</title><rect width="500" height="342" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">One swimmer, three 50-meter times</text>
+<text x="18" y="84" font-size="19" font-weight="700" fill="#10645d" text-anchor="start">With the current</text>
+<text x="480" y="84" font-size="21" font-weight="700" fill="#10645d" text-anchor="end">21.53 s</text>
+<rect x="30" y="102" width="440" height="4" fill="#b5cec9"/>
+<circle cx="77.66666666666761" cy="104" r="9" fill="#ae501c"/>
+<text x="18" y="159" font-size="19" font-weight="700" fill="#10645d" text-anchor="start">Still water</text>
+<text x="480" y="159" font-size="21" font-weight="700" fill="#10645d" text-anchor="end">22.00 s</text>
+<rect x="30" y="177" width="440" height="4" fill="#b5cec9"/>
+<circle cx="250.00000000000054" cy="179" r="9" fill="#ae501c"/>
+<text x="18" y="234" font-size="19" font-weight="700" fill="#10645d" text-anchor="start">Against the current</text>
+<text x="480" y="234" font-size="21" font-weight="700" fill="#10645d" text-anchor="end">22.49 s</text>
+<rect x="30" y="252" width="440" height="4" fill="#b5cec9"/>
+<circle cx="429.66666666666663" cy="254" r="9" fill="#ae501c"/>
+<text x="30" y="296" font-size="17" font-weight="400" fill="#153b3b" text-anchor="middle">21.4</text>
+<text x="250" y="296" font-size="17" font-weight="400" fill="#153b3b" text-anchor="middle">22.0</text>
+<text x="470" y="296" font-size="17" font-weight="400" fill="#153b3b" text-anchor="middle">22.6</text>
+<text x="250" y="324" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Elapsed time (seconds)</text></svg>

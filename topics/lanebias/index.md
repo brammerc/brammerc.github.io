@@ -6,6 +6,13 @@ section: Work
 
 Swimmers at the 2013 World Championships in Barcelona reported feeling a current. By the time we could investigate, the temporary pool had been dismantled. Andrew Cornett, Joel Stager and I still had the race results.
 
+## Lane Bias in Elite-Level Swimming
+{: #series}
+
+{% assign essays = site.posts | where: "series", "Lane Bias in Elite-Level Swimming" | sort: "part" %}
+{% for essay in essays %}{{ essay.part }}. [{{ essay.title }}]({{ essay.url | relative_url }})
+{% endfor %}
+
 ## A swimmer as their own comparison
 
 Simply comparing winners across lanes would be misleading. Faster qualifiers tend to get the middle lanes. Instead, we asked whether a swimmer’s speed changed systematically when they turned around.
@@ -21,7 +28,7 @@ In the 800 m and 1500 m freestyle, we compared odd lengths with the preceding ev
 
 I was first author on the follow-up study of 16 other elite competitions. At five meets, a majority of lanes showed a direction effect. A 50 m sprint covers just one length, so we could check whether sprint results agreed with the pattern in the distance races.
 
-At those five meets, preliminary times differed from qualifying times by 0.5% to 0.9% in the direction the distance splits suggested. Across the study, lane bias appeared in 70% of lanes in temporary pools and 35% in permanent pools.
+At four of those meets, sprinters in lanes where distance swimmers struggled coming back fared worse relative to their qualifying times. In Melbourne, all lanes favored the same direction, leaving us without a comparison group. Across the study, lane bias appeared in 70% of lanes in temporary pools and 35% in permanent pools.
 
 ## What the clock can tell us
 

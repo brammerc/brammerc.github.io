@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 348" font-family="Arial,sans-serif"><title>Lane changes 2 to 3 and 7 to 6 stay on one side. Changes 3 to 6 and 6 to 3 cross the line between lanes 4 and 5.</title><rect width="500" height="348" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Did the swimmer change sides?</text>
+<text x="126" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">1</text>
+<text x="172" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">2</text>
+<text x="218" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">3</text>
+<text x="264" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">4</text>
+<text x="310" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">5</text>
+<text x="356" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">6</text>
+<text x="402" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">7</text>
+<text x="448" y="78" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">8</text>
+<text x="46" y="121" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">No</text>
+<rect x="102" y="97" width="182" height="36" fill="#def0ec"/>
+<rect x="287" y="97" width="184" height="36" fill="#fae8db"/>
+<circle cx="172" cy="115" r="7" fill="#ae501c"/>
+<rect x="172" y="113" width="36" height="4" fill="#10645d"/>
+<path d="M218 115l-10 -8v16Z" fill="#10645d"/>
+<text x="46" y="173" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Yes</text>
+<rect x="102" y="149" width="182" height="36" fill="#def0ec"/>
+<rect x="287" y="149" width="184" height="36" fill="#fae8db"/>
+<circle cx="218" cy="167" r="7" fill="#ae501c"/>
+<rect x="218" y="165" width="128" height="4" fill="#10645d"/>
+<path d="M356 167l-10 -8v16Z" fill="#10645d"/>
+<text x="46" y="225" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">Yes</text>
+<rect x="102" y="201" width="182" height="36" fill="#def0ec"/>
+<rect x="287" y="201" width="184" height="36" fill="#fae8db"/>
+<circle cx="356" cy="219" r="7" fill="#ae501c"/>
+<rect x="228" y="217" width="128" height="4" fill="#10645d"/>
+<path d="M218 219l10 -8v16Z" fill="#10645d"/>
+<text x="46" y="277" font-size="19" font-weight="700" fill="#153b3b" text-anchor="middle">No</text>
+<rect x="102" y="253" width="182" height="36" fill="#def0ec"/>
+<rect x="287" y="253" width="184" height="36" fill="#fae8db"/>
+<circle cx="402" cy="271" r="7" fill="#ae501c"/>
+<rect x="366" y="269" width="36" height="4" fill="#10645d"/>
+<path d="M356 271l10 -8v16Z" fill="#10645d"/>
+<text x="250" y="330" font-size="18" font-weight="400" fill="#153b3b" text-anchor="middle">Dot = first lane     Arrowhead = next lane</text></svg>

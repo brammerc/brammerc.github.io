@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 413" font-family="Arial,sans-serif"><title>Hypothetical flow goes away from the finish in lanes 1–4 and toward it in lanes 5–8. Swimmers travel both ways.</title><rect width="500" height="413" fill="#f4f8f7"/>
+<text x="250" y="34" font-size="21" font-weight="700" fill="#153b3b" text-anchor="middle">Which way is the water moving?</text>
+<text x="66" y="69" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Turn end</text>
+<text x="425" y="69" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Finish end</text>
+<text x="25" y="101" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">1</text>
+<rect x="50" y="82" width="420" height="26" fill="#def0ec"/>
+<rect x="102.0" y="93" width="158.0" height="4" fill="#9c4218"/>
+<path d="M92.0 95l10 -8v16Z" fill="#9c4218"/>
+<text x="25" y="130" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">2</text>
+<rect x="50" y="111" width="420" height="26" fill="#def0ec"/>
+<rect x="150.0" y="122" width="110.0" height="4" fill="#9c4218"/>
+<path d="M140.0 124l10 -8v16Z" fill="#9c4218"/>
+<text x="25" y="159" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">3</text>
+<rect x="50" y="140" width="420" height="26" fill="#def0ec"/>
+<rect x="198.0" y="151" width="62.0" height="4" fill="#9c4218"/>
+<path d="M188.0 153l10 -8v16Z" fill="#9c4218"/>
+<text x="25" y="188" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">4</text>
+<rect x="50" y="169" width="420" height="26" fill="#def0ec"/>
+<rect x="246.0" y="180" width="14.0" height="4" fill="#9c4218"/>
+<path d="M236.0 182l10 -8v16Z" fill="#9c4218"/>
+<text x="25" y="217" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">5</text>
+<rect x="50" y="198" width="420" height="26" fill="#def0ec"/>
+<rect x="260" y="209" width="14.0" height="4" fill="#10645d"/>
+<path d="M284.0 211l-10 -8v16Z" fill="#10645d"/>
+<text x="25" y="246" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">6</text>
+<rect x="50" y="227" width="420" height="26" fill="#def0ec"/>
+<rect x="260" y="238" width="62.0" height="4" fill="#10645d"/>
+<path d="M332.0 240l-10 -8v16Z" fill="#10645d"/>
+<text x="25" y="275" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">7</text>
+<rect x="50" y="256" width="420" height="26" fill="#def0ec"/>
+<rect x="260" y="267" width="110.0" height="4" fill="#10645d"/>
+<path d="M380.0 269l-10 -8v16Z" fill="#10645d"/>
+<text x="25" y="304" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">8</text>
+<rect x="50" y="285" width="420" height="26" fill="#def0ec"/>
+<rect x="260" y="296" width="158.0" height="4" fill="#10645d"/>
+<path d="M428.0 298l-10 -8v16Z" fill="#10645d"/>
+<text x="250" y="346" font-size="19" font-weight="400" fill="#153b3b" text-anchor="middle">Swimmer’s round trip in either lane</text>
+<rect x="70" y="368" width="385" height="4" fill="#9c4218"/>
+<path d="M60 370l10 -8v16Z" fill="#9c4218"/>
+<rect x="60" y="392" width="385" height="4" fill="#10645d"/>
+<path d="M455 394l-10 -8v16Z" fill="#10645d"/></svg>
