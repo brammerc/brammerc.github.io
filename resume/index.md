@@ -1,69 +1,74 @@
 ---
 title: Résumé
-description: Chris Brammer’s experience in AI architecture, data science, teaching and human performance research.
+description: Chris Brammer, Ph.D., Senior AI Architect at Physicians Mutual. More than seven years in insurance building AI assistants, machine learning pipelines and Python services.
 ---
 
-**Chris Brammer, Ph.D.** · AI architecture and applied machine learning  
-[Contact me]({{ '/connect/' | relative_url }}) · [GitHub](https://github.com/brammerc)
+**Chris Brammer, Ph.D.** · AI Engineering Lead
+
+[Download résumé (PDF, 360 KB)](/resume/chris-brammer-ai-engineering-lead.pdf){: download="Chris Brammer - AI Engineering Lead.pdf"} · [Email me](mailto:{{ site.email }}) · [GitHub](https://github.com/brammerc)
+
+I’ve spent more than seven years in insurance. At Physicians Mutual, I’ve led the move from SAS to Python for production scoring and built tools that help investigators review Medicare claims.
 
 ## Physicians Mutual Insurance Company
 
+Omaha, Nebraska
+
 ### Senior AI Architect
-**Began July 2023** · Omaha, Nebraska
 
-- Established standards for developing, deploying and maintaining models in a regulated environment. Mentored colleagues on reusable Python code and ML pipelines.
-- Led the migration of data science workflows to Dataiku, Snowflake, Docker and Python.
-- Built and deployed a retrieval-augmented assistant on AWS ECS to help staff respond to state insurance regulators’ objections. Demonstrated a separate employee benefits sample application with Amazon Bedrock knowledge bases and prompt flows.
+**July 2023 – Present**
 
-### Lead Data Scientist
+- Designed Amazon Bedrock AgentCore assistants for licensed agents and service representatives. They combine hybrid search with tools that check state-specific product rules and cite the documents behind each answer.
+- Built a Medicare claims fraud detection and triage system in Snowflake and Streamlit. It combines supervised learning and anomaly detection to rank providers by risk. Investigators can follow alerts about spikes in billing code use to the underlying claims.
+- Developed a state filing assistant that uses retrieval-augmented generation (RAG) to help staff respond to regulators’ objections. Keyword and semantic search find relevant filings across states.
+- Built a pilot that identified customer objections and coaching opportunities in call transcripts. The event-driven workflow used Amazon S3, SQS and AWS Lambda. Processing averaged **less than one cent per call**.
+- Delivered a working editorial assistant prototype in **two days** using AgentCore in an AWS development environment. It helps editors create and update online resources for service representatives.
+
+### Lead Corporate Data Scientist
+
 **January 2021 – July 2023**
 
-- Deployed [lead attribute and scoring services]({{ '/work/scoring/' | relative_url }}) using FastAPI, Redis and Docker.
-- Wrote AWS CloudFormation templates for SageMaker and EMR environments. Worked with systems administrators and change management on cloud development.
-- Maintained shared Python base images to meet security and continuous integration requirements.
+- Built [Python APIs for sales lead enrichment and scoring](/work/scoring/) with FastAPI, Redis and Docker.
+- Directed the team’s move to Dataiku and Snowflake for model development and deployment.
+- Set company standards for developing, deploying and maintaining models to meet regulatory requirements.
+- Mentored data scientists on writing reusable code for model training and scoring.
 
 ### Data Scientist
+
 **July 2019 – January 2021**
 
-- Led [paper claims automation]({{ '/work/claims/' | relative_url }}) with image classifiers, OpenCV and Tesseract, saving 40 hours of manual work per week.
-- Built acquisition propensity models and automated daily Google Analytics ingestion with Spark and Docker.
-- Taught workshops on Python, Docker and ML workflows.
+- Automated [paper claims processing](/work/claims/) with document classification and optical character recognition, saving **40 hours of manual work per week**.
+- Built models to predict which customers and prospects were most likely to purchase insurance.
+- Led the migration of production scoring from SAS to Python and Docker.
+- Automated daily Google Analytics and sales lead pipelines with Python, Docker and Spark.
+- Taught colleagues Python and Docker as the team adopted open-source development tools.
 
-## Consulting, teaching and coaching
+## Earlier experience
 
-**Drip Learning Technologies · Data Contractor**  
-October 2018 – March 2021  
-Built veterinary practice dashboards in Google Data Studio and automated lead collection with Python, Selenium and Docker.
+### Data Contractor · Drip Learning Technologies
 
-**Humboldt State University · Lecturer**  
-January – December 2018  
-Taught [graduate measurement and data processing]({{ '/teaching/' | relative_url }}), musculoskeletal mechanics and fitness assessment.
+**October 2018 – March 2021** · Omaha, Nebraska
 
-**Counsilman Center for the Science of Swimming · Data Science Consultant**  
-December 2016 – October 2017  
-Built R applications to extract features from electrical muscle activity, force and respiratory signals. Advised graduate students on analysis and interpretation.
+Built performance dashboards for veterinary practices and automated lead collection with Python and Selenium.
 
-**Indiana University · Associate Instructor**  
-August 2012 – May 2016 and August 2006 – May 2009  
-Coordinated exercise physiology labs and taught biomechanics labs, swimming and fitness courses.
+### Graduate Assistant · Indiana University
 
-**Davidson College · Assistant Swimming Coach**  
-August 2009 – July 2012  
-Directed strength and conditioning, planned sprint training and analyzed weekly performance tests for the men’s and women’s teams.
+**August 2012 – September 2017** · Bloomington, Indiana
+
+Built Shiny apps in R to analyze physiological data and advised graduate students on statistical methods. Studied how [lane assignments affected Olympic swimming performance](/topics/lanebias/#series), published [two peer-reviewed papers](/archive/#publications) and presented the findings at two international conferences.
 
 ## Technical skills
 
-- **Modeling and analysis** · Python, pandas, scikit-learn, XGBoost, Keras, R, tidyverse, lme4, Shiny, Plotly
-- **Data systems** · SQL, Snowflake, Snowpark, DB2, MySQL, PySpark, Dataiku
-- **Delivery** · Git, Jenkins, Docker, FastAPI, Redis, Streamlit, AWS S3, ECS, ECR, EMR, SageMaker, Bedrock, Step Functions, CloudFormation
+- **AI** · Agentic workflows with LangChain and LangGraph, hybrid search, human-in-the-loop review
+- **Machine learning** · TensorFlow, Keras, Tesseract, scikit-learn, XGBoost
+- **Software engineering** · Python, FastAPI, REST APIs, Redis, Docker, Git, Jenkins
+- **AWS** · Bedrock AgentCore, Lambda, SQS, S3, Step Functions, ECS, ECR, CloudFormation, SageMaker, EMR
+- **Data and analytics** · SQL, Snowflake, Snowpark, Dataiku, PySpark, pandas, Streamlit, R
 
 ## Education
 
-**Indiana University Bloomington**  
-Ph.D. in Human Performance, 2017 · Minors in applied statistics and human physiology  
-M.S. in Exercise Physiology, 2010
+**Indiana University** · Bloomington, Indiana
 
-**Truman State University**  
-B.S. in Exercise Science, 2006
+- Ph.D. in Human Performance, with minors in Applied Statistics and Human Physiology
+- M.S. in Exercise Physiology
 
-[Selected publications and writing →]({{ '/archive/' | relative_url }})
+[More about my teaching and coaching background](/about/) · [Get in touch](/connect/)

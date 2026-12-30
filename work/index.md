@@ -1,13 +1,26 @@
 ---
 title: Selected work
-description: Interactive architecture case studies, public AI projects and research in human performance.
+description: Insurance AI systems at Physicians Mutual, a public call coaching demo and research in human performance.
 ---
 
-I build systems that turn messy inputs into decisions people can check. These examples start with a conversation, a scanned page and a sales lead.
+At Physicians Mutual, I build software for people who need to check the evidence behind a recommendation. Here’s what that looks like for investigators, licensed agents and service teams.
 
-## [CallLens](/work/calllens/)
+## Medicare claims review
+{: #medicare-claims}
 
-**Public demo** · Follow a coaching recommendation back to the call transcript. Explore model routing, evidence checks and a proposed release benchmark.
+Which provider should an investigator review first? I built a system in Snowflake and Streamlit that combines supervised learning with anomaly detection to rank providers by risk. When use of a billing code spikes, an alert takes the investigator to the claims behind it.
+
+## Insurance knowledge assistants
+
+Does a product rule apply in this state? I designed Amazon Bedrock AgentCore assistants that help licensed agents and service representatives check the rule and find the supporting document. The assistants combine keyword and semantic search with tools that check state-specific rules.
+
+For staff responding to regulators’ objections, I built a separate filing assistant that searches prior filings across states. For editors maintaining service resources, I delivered a working AgentCore prototype in two days.
+
+## Call analysis and coaching
+
+**Physicians Mutual pilot** · I built an event-driven workflow with Amazon S3, SQS and AWS Lambda to identify customer objections and coaching opportunities in transcripts. Processing averaged less than one cent per call.
+
+**[CallLens public demo](/work/calllens/)** · Follow a coaching recommendation back to the call transcript. Explore model routing, evidence checks and a proposed release benchmark.
 
 ## [Automating paper claims](/work/claims/)
 

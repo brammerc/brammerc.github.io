@@ -1,9 +1,9 @@
 ---
 title: About me
-description: From collegiate swim coaching and physiology labs to enterprise machine learning at Physicians Mutual.
+description: How Chris Brammer went from coaching swimmers to leading data science projects and building AI assistants at Physicians Mutual.
 ---
 
-At Physicians Mutual I progressed from Data Scientist to Lead Data Scientist to Senior AI Architect. My first questions about data came from the pool deck.
+I’m a Senior AI Architect at Physicians Mutual. I joined in 2019 as a Data Scientist and became Lead Corporate Data Scientist in 2021. My first questions about data came from the pool deck.
 
 ## Did my instruction help?
 
@@ -19,6 +19,8 @@ At the Counsilman Center for the Science of Swimming, my colleagues and I asked 
 
 ## Who uses the result?
 
-In insurance I learned what it takes to deploy and monitor models that other people depend on every day. With [paper claims]({{ '/work/claims/' | relative_url }}), I could describe the benefit in hours of repetitive work saved each week. As my responsibilities grew, I spent more time helping colleagues build systems they could maintain themselves.
+In insurance I learned what it takes to deploy and monitor models that other people depend on every day. With [paper claims]({{ '/work/claims/' | relative_url }}), I could describe the benefit in hours of repetitive work saved each week. When I led the move to Dataiku and Snowflake, I also helped colleagues write training and scoring code they could reuse.
+
+Today I ask a question that sounds a lot like the one I asked as a coach. If I flag a problem, can I show someone where it happened? In [Medicare claims review](/work/#medicare-claims), an investigator can go from a spike in the use of a billing code to the claims behind it.
 
 [See my résumé]({{ '/resume/' | relative_url }}) · [Get in touch]({{ '/connect/' | relative_url }})

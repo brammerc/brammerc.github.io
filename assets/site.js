@@ -21,7 +21,7 @@ const dialog = document.querySelector('dialog')
 if (dialog) {
   const field = dialog.querySelector('input')
   const answers = dialog.querySelector('#answers')
-  const pages = ['/work/claims/', '/work/calllens/', '/work/scoring/', '/decisions/',
+  const pages = ['/work/', '/work/claims/', '/work/calllens/', '/work/scoring/', '/decisions/',
     '/teaching/', '/resume/', '/about/', '/topics/lanebias/', '/topics/suitbias/', '/archive/', '/connect/',
     ...JSON.parse(document.getElementById('guide-links').textContent)]
   let index
