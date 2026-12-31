@@ -1,0 +1,33 @@
+{% assign parts = site.posts | where: "series", page.series | sort: "part" %}
+{% assign guide = page.series_guide | default: "/topics/lanebias/#series" %}
+{% if include.footer %}
+<div class="series-pager" role="navigation" aria-label="Continue reading {{ page.series | escape }}">
+{% for item in parts %}
+{% if item.url == page.url %}
+{% unless forloop.first %}
+{% assign previous_index = forloop.index0 | minus: 1 %}
+{% assign before = parts[previous_index] %}
+<a rel="prev" href="{{ before.url | relative_url }}"><span>← Previous · Part {{ before.part }}</span>{{ before.title | escape }}</a>
+{% endunless %}
+{% if forloop.last %}
+<a href="{{ guide | relative_url }}"><span>Series overview</span>{{ page.series | escape }} →</a>
+{% else %}
+{% assign after = parts[forloop.index] %}
+<a rel="next" href="{{ after.url | relative_url }}"><span>Next · Part {{ after.part }} →</span>{{ after.title | escape }}</a>
+{% endif %}
+{% endif %}
+{% endfor %}
+</div>
+{% else %}
+<div class="series-nav" role="navigation" aria-label="{{ page.series | escape }}">
+<a href="{{ guide | relative_url }}">{{ page.series | escape }}</a>
+<details>
+<summary>Part {{ page.part }} of {{ parts.size }} · All parts</summary>
+<ol>
+{% for item in parts %}
+<li>{% if item.url == page.url %}<strong aria-current="page">{{ item.title | escape }}</strong>{% else %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% endif %}</li>
+{% endfor %}
+</ol>
+</details>
+</div>
+{% endif %}

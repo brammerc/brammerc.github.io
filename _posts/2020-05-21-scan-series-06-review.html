@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 6
 layout: claim
 permalink: /writing/claims/scan-series-06-review.html
@@ -10,9 +12,8 @@ title: "The case of the extra equals sign"
 ---
 <h1 id="the-case-of-the-extra-equals-sign">The case of the extra equals sign</h1>
 
-<p class="meta">From scan to fields · Part 6 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-05-services.html">Reading an X and keeping a service row together</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Here’s a small mystery from the first service row of our synthetic claim. We typed the same date twice. The first pass returned two different answers.</p>
 
@@ -116,7 +117,3 @@ print(patch.shape, patch.min(), patch.max())
 <p>We can account for one corrected field. Other fields on this deliberately sparse sample may still need attention. A resolved event says nothing about whether the whole claim is ready for release. The full report also captures problems elsewhere on the page.</p>
 
 <p>We started the series with a number whose meaning depended on its neighbors. We ended with a date whose correction depended on its neighbor too. When a value looks wrong, keep the printed page, the word measurement and the audit entry side by side. Each answers a different question, and together they tell you which step is worth changing.</p>
-
-<hr />
-
-<p><a href="from-scan-to-fields.html">Return to the series introduction</a></p>

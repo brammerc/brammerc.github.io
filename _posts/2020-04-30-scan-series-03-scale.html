@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 3
 layout: claim
 permalink: /writing/claims/scan-series-03-scale.html
@@ -10,9 +12,8 @@ title: "One ruler for 68 fields"
 ---
 <h1 id="one-ruler-for-68-fields">One ruler for 68 fields</h1>
 
-<p class="meta">From scan to fields · Part 3 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-02-origin.html">Which line is the top of the form?</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Scroll from box 1a at the top of the claim to box 33a at the bottom. Watch the left edge of the orange rectangle. It comes back in exactly the same horizontal position.</p>
 
@@ -136,7 +137,3 @@ height = scale * field.h_rel
 <p>Imagine a printed width of 2,366 pixels. That’s twice the reference width of 1,183, so we expect a height of 3,024. If we measure 3,054, the vertical stretch factor is roughly 1.0099. The detector divides vertical distances from the top rule by that factor. The top stays put while the bottom moves up 30 pixels. The HCFA path has no equivalent stretch correction.</p>
 
 <p>One last experiment will take us into the next post. Pick the middle of any word in either screenshot. Subtract the printed origin from that point and divide both distances by the printed width, using measurements from the same image throughout. You’ve just run the drawing calculation backward. The answer tells us where to look in the grid for the word’s name.</p>
-
-<hr />
-
-<p>Next — <a href="scan-series-04-words.html">How eight digits get a field name</a></p>

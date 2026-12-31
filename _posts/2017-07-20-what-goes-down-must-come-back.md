@@ -15,8 +15,6 @@ excerpt: Lotte Friis swam the 13th length of her 1500-meter freestyle in 31.78 s
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 In the preliminary heats of the women’s 1500-meter freestyle at the 2013 FINA World Swimming Championships in Barcelona, Lotte Friis swam the 50 meters from the 600- to the 650-meter mark in 31.78 seconds. She turned around and swam the next 50 meters in 31.78 seconds.
 
 What, you might ask, is so unusual about a world-class distance swimmer swimming at an even pace?
@@ -104,9 +102,3 @@ As it turns out, the meet organizers had made provisions for just such an eventu
 - A half-second difference between directions tells us very little about how much time, if any, a swimmer lost over the course of a 1500-meter race.
 
 *What happens if we let the swimmers get out after just one length?*
-
----
-
-← [Part 1. Is It the Swimmer or the Pool?](/writing/lane-bias/is-it-the-swimmer-or-the-pool/)
-
-Continue to [Part 3. What Happens When You Don’t Turn Around?](/writing/lane-bias/what-happens-when-you-dont-turn-around/) →

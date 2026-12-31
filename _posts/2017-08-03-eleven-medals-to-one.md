@@ -15,8 +15,6 @@ excerpt: I’ll give you six of the eight swimmers in each of the 50-meter final
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 I’ll give you six of the eight swimmers in the final of the men’s 50-meter freestyle at the World Championships. I’ll take the other two. We’ll do the same thing for the women’s 50-meter freestyle and for each of the six remaining 50-meter events. Whoever’s swimmers win the most medals wins.
 
 Interested?
@@ -117,9 +115,3 @@ There was one question we could answer without asking the two swimmers to get ba
 - The medal count was consistent with the pattern we’d seen in the race times. It didn’t tell us who, if anyone, should have been asked to trade places on the awards stand.
 
 *Would you still take lane 8 if I let you pick the meet?*
-
----
-
-← [Part 3. What Happens When You Don’t Turn Around?](/writing/lane-bias/what-happens-when-you-dont-turn-around/)
-
-Continue to [Part 5. Which Lane Would You Have Taken?](/writing/lane-bias/which-lane-would-you-have-taken/) →

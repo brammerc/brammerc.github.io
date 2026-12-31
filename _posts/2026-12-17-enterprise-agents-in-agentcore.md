@@ -18,7 +18,7 @@ I’ve made up the example. It illustrates a distinction that mattered when I de
 
 ## What can a search tell us?
 
-In the [state filing assistant](/writing/state-filing-assistant/), a response from another state might be exactly what I’d hoped to find. It could give me a useful precedent to examine. In our Nebraska example, I still owe the agent an answer about Nebraska.
+When I’m looking for a precedent for a state filing, a response from another state might be exactly what I’d hoped to find. In our Nebraska example, I still owe the agent an answer about Nebraska.
 
 For the assistants I designed with Amazon Bedrock AgentCore, I combined hybrid search with tools to check state-specific product rules. Here’s how I’d explain the division of labor to someone reviewing an answer.
 

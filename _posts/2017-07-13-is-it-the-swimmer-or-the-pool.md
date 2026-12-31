@@ -15,8 +15,6 @@ excerpt: If a swimmer takes one more stroke going down the pool than she does co
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 If a swimmer in the 1500-meter freestyle consistently takes one more stroke going down the pool than she does coming back, what, if anything, does that tell us about the pool?
 
 Probably very little.
@@ -82,7 +80,3 @@ Andrew Cornett, Joel Stager and I were considerably more interested in those 30 
 - We could still determine whether swimmers were systematically advantaged or disadvantaged by their lane assignments. We called this *lane bias*. Establishing what caused it was another question altogether.
 
 *Who could I find to race the swimmer in lane 1 who was just as fast as she was? How about letting her race herself?*
-
----
-
-Continue to [Part 2. What Goes Down Must Come Back](/writing/lane-bias/what-goes-down-must-come-back/) →

@@ -1,8 +1,10 @@
 <div class="blog-roll">
-{% if include.limit %}
-{% assign entries = site.posts %}
-{% else %}
-{% assign entries = site.posts | reverse %}
+{% unless include.limit %}
+<div class="series-starts" role="navigation" aria-label="Start a series">
+<strong>Start at Part 1</strong>
+{% assign starts = site.posts | where: "part", 1 | reverse %}
+{% for first in starts %}<a href="{{ first.url | relative_url }}">{{ first.tags.last | escape }}</a>{% endfor %}
+</div>
 {% assign topics = site.posts | group_by_exp: 'post', 'post.tags.first' | sort: 'name' %}
 <div class="topic-filter" role="group" aria-label="Filter articles by topic" hidden>
 <button type="button" data-topic="all" aria-pressed="true">All</button>
@@ -13,14 +15,14 @@
 <div class="roll-tools">
 <p class="roll-count" role="status">{{ site.posts.size }} articles</p>
 <select aria-label="Article order" hidden>
-<option value="oldest">Oldest first</option>
 <option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
 </select>
 </div>
-{% endif %}
+{% endunless %}
 <ol class="articles">
 {% assign shown = 0 %}
-{% for entry in entries %}
+{% for entry in site.posts %}
 {% if include.exclude contains entry.url %}{% continue %}{% endif %}
 {% if include.limit and shown >= include.limit %}{% break %}{% endif %}
 <li data-category="{{ entry.tags.first | slugify }}">

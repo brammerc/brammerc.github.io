@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, UB-04]
+series: Reading the UB-04
+series_guide: /writing/claims/reading-the-ub04.html
 part: 2
 layout: claim
 permalink: /writing/claims/ub04-series-02-grid.html
@@ -10,9 +12,8 @@ title: "Why 419 boxes fit on one ruler"
 ---
 <h1 id="why-419-boxes-fit-on-one-ruler">Why 419 boxes fit on one ruler</h1>
 
-<p class="meta">Reading the UB-04 · Part 2 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-01-layout.html">How a service table gives away the form</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Two identifiers are stacked in the upper right corner of our hospital bill. The first reads <code>00079126</code>. Just below it sits <code>MR004187</code>. Imagine swapping the two strings on the paper. Would the reader still call the first one the patient control number?</p>
 
@@ -118,7 +119,3 @@ bottom = 211 + 24 × 3156 / 1183 ≈ 275
 <p>Pick a point inside a printed field independently of the CSV. Ask which rectangle contains it. That’s the idea behind the landmark tests. Using the center calculated from the very rectangle we want to test would miss a misplaced rectangle.</p>
 
 <p>There’s still a question the geometry can’t answer. When a tiny cell contains a single digit, how do we remove its border without erasing the digit too? The admission fields give us a particularly useful test.</p>
-
-<hr />
-
-<p>Next — <a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></p>

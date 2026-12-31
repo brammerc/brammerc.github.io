@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 5
 layout: claim
 permalink: /writing/claims/scan-series-05-services.html
@@ -10,9 +12,8 @@ title: "Reading an X and keeping a service row together"
 ---
 <h1 id="reading-an-x-and-keeping-a-service-row-together">Reading an X and keeping a service row together</h1>
 
-<p class="meta">From scan to fields · Part 5 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-04-words.html">How eight digits get a field name</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Our synthetic claim has one X on it. Tesseract read <code>Xx</code>. The first pass returned one selection, <code>MEDICARE</code>. To see how all three statements can be true, look at the space occupied by the mark.</p>
 
@@ -173,7 +174,3 @@ title: "Reading an X and keeping a service row together"
 <p>A downstream reader can pair <code>FL42_03</code> with <code>FL47_03</code> using that shared suffix. Filtering the blank entries out of each column independently would break the pairing.</p>
 
 <p>Back on our HCFA, all three numbers in the table landed where we expected. But look closely at the end date, just before the place of service. The first pass put four tokens there. We typed only three.</p>
-
-<hr />
-
-<p>Next — <a href="scan-series-06-review.html">The case of the extra equals sign</a></p>

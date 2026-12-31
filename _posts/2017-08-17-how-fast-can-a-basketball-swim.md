@@ -15,8 +15,6 @@ excerpt: I’d like to have you time one more individual in lane 8. You’ll nee
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 I’d like to have you time one more individual in lane 8.
 
 You’ll need a stopwatch, a basketball and six liters of water.
@@ -135,9 +133,3 @@ It seems to me we’d imposed upon them considerably more than was necessary. We
 *At the outset of this series I asked you how many strokes we’d have to count before we started asking questions about the pool. It’s taken me six installments to come up with an answer.*
 
 *None.*
-
----
-
-← [Part 5. Which Lane Would You Have Taken?](/writing/lane-bias/which-lane-would-you-have-taken/)
-
-[All six essays](/topics/lanebias/#series)

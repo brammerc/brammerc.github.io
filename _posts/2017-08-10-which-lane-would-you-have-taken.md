@@ -15,8 +15,6 @@ excerpt: Your swimmer has been assigned to lane 1 for the 50-meter freestyle. Th
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 Suppose you’ve just been handed a heat sheet for the preliminary heats of the women’s 50-meter freestyle at the World Championships. Your swimmer has been assigned to lane 1.
 
 I’ve had a look at the distance freestyle results. It seems that the swimmers in lane 1 were, on average, slower swimming toward the finishing end of the pool than they were swimming away from it.
@@ -139,9 +137,3 @@ Thus, had we confined our investigation to pools we could still go to and get in
 - Of the lanes we investigated in temporary pools, 70% showed a difference between directions. In permanent pools the figure was 35%.
 
 *How might we test the pool before we put the swimmers in it?*
-
----
-
-← [Part 4. Eleven Medals to One](/writing/lane-bias/eleven-medals-to-one/)
-
-Continue to [Part 6. How Fast Can a Basketball Swim?](/writing/lane-bias/how-fast-can-a-basketball-swim/) →

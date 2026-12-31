@@ -1,12 +1,13 @@
 ---
 title: Writing
+redirect_from: /writing/state-filing-assistant/
 description: Browse Chris Brammer’s articles on insurance AI, paper claims, machine learning, swimming and sports data.
 ---
 
 ## Article archive
 {: #article-archive}
 
-This retrospective timeline starts with sports data and swimming in 2017. Insurance writing begins in spring 2020. Archive dates put the articles in reading order, and some examples reflect later updates.
+The archive dates follow a retrospective timeline. Choose **Oldest first** to read from the pool deck in 2017 through insurance AI, or start a series below.
 
 {% include blog-roll.html %}
 

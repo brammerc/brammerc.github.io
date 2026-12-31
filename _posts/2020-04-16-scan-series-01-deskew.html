@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 1
 layout: claim
 permalink: /writing/claims/scan-series-01-deskew.html
@@ -10,9 +12,8 @@ title: "How much can one degree move a claim?"
 ---
 <h1 id="how-much-can-one-degree-move-a-claim">How much can one degree move a claim?</h1>
 
-<p class="meta">From scan to fields · Part 1 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Cover the right half of the first picture with your hand. The Medicare box looks a little crooked, but the X is clear. Now uncover the insured ID on the right. If you drew a horizontal line from the top of the Medicare box, where would it land?</p>
 
@@ -132,7 +133,3 @@ Concentrated         0     0   100     0     0
 <p>Both rows of numbers average 20. The second has much higher variance. Level rules tend to produce that second pattern, so the detector searches for the nearby angle with the greatest variance in row sums. It samples a degree either side of the first estimate in 0.1° steps, then searches around the winner in 0.02° steps.</p>
 
 <p>A meaningful change earns a fresh rotation of the original scan. Starting there avoids resampling an already rotated page. The resulting image still has to pass the layout checks. A perfectly level scanner edge could produce a beautiful peak in those row sums. We need a way to tell whether it belongs to the claim.</p>
-
-<hr />
-
-<p>Next — <a href="scan-series-02-origin.html">Which line is the top of the form?</a></p>

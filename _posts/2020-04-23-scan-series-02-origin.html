@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 2
 layout: claim
 permalink: /writing/claims/scan-series-02-origin.html
@@ -10,9 +12,8 @@ title: "Which line is the top of the form?"
 ---
 <h1 id="which-line-is-the-top-of-the-form">Which line is the top of the form?</h1>
 
-<p class="meta">From scan to fields · Part 2 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-01-deskew.html">How much can one degree move a claim?</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>There are at least three reasonable answers to “Where does this page start?” A scanner would point to pixel (0, 0). A reader might point to the heading “Health Insurance Claim Form.” If you’re trying to find the insured ID, put your finger on the left end of the red line above the Medicare checkbox.</p>
 
@@ -127,7 +128,3 @@ allowed distance  =       0.0120 × 2714 ≈   33 pixels
 <p>The middle example is the interesting one. Both layouts cleared the minimum. A narrow lead still leaves us with two competing explanations for the same ink. The angle retry from part 1 may help. Forcing a known form skips the competition, but the chosen layout still needs to fit.</p>
 
 <p>Once we accept the first line, we can put away most of these measurements. The next calculation needs just three numbers from our HCFA page. We’ll use 426, 770 and 2,714 to draw a box all the way down at the bottom.</p>
-
-<hr />
-
-<p>Next — <a href="scan-series-03-scale.html">One ruler for 68 fields</a></p>

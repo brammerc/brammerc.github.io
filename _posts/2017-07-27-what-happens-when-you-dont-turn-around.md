@@ -15,8 +15,6 @@ excerpt: Two of your swimmers go 25.00 in the semifinals of the 50-meter freesty
 
 *{{ page.subtitle }}*
 
-**[{{ page.series }}]({{ '/topics/lanebias/#series' | relative_url }}) · Part {{ page.part }} of 6**
-
 Suppose, for the sake of argument, that two of your swimmers qualify for the final of the women’s 50-meter freestyle at the World Championships. Swimming in separate semifinal heats, both swam the 50 in 25.00 seconds.
 
 The following evening one swims the 50 in 24.72 seconds and the other in 25.15.
@@ -109,9 +107,3 @@ We did, however, know precisely how fast one had to swim in order to finish thir
 - The direction in which the 1500-meter swimmers were faster gave us a means of predicting which 50-meter swimmers, as a group, would benefit from a change in lane assignment.
 
 *Let’s put away the stopwatch and count trips to the awards stand.*
-
----
-
-← [Part 2. What Goes Down Must Come Back](/writing/lane-bias/what-goes-down-must-come-back/)
-
-Continue to [Part 4. Eleven Medals to One](/writing/lane-bias/eleven-medals-to-one/) →

@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, UB-04]
+series: Reading the UB-04
+series_guide: /writing/claims/reading-the-ub04.html
 part: 4
 layout: claim
 permalink: /writing/claims/ub04-series-04-services.html
@@ -10,9 +12,8 @@ title: "The missing second row and the $4,260 total"
 ---
 <h1 id="the-missing-second-row-and-the-4260-total">The missing second row and the $4,260 total</h1>
 
-<p class="meta">Reading the UB-04 · Part 4 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="reading-the-ub04.html">Series introduction</a> · Previous — <a href="ub04-series-03-cleanup.html">What disappears before OCR reads the page?</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Which line of this hospital bill contains the laboratory charge? If you answered “the second one,” count again using the small numbers printed down the left edge.</p>
 
@@ -181,7 +182,3 @@ assert sum(amounts) == Decimal(result["claim"]["total_charges"])
 <p>Try swapping the laboratory and pharmacy amounts. Both assertions would still pass. To catch that change, compare each charge against its expected printed row as well. When we evaluate an extractor, a correct total and a correct row count can conceal a surprisingly consequential pairing mistake.</p>
 
 <p>The next section of the form gives us the same problem with letters. Our two payers each have an insured name and an ID, and the corresponding entries sit several lines apart.</p>
-
-<hr />
-
-<p>Next — <a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></p>

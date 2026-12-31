@@ -5,6 +5,7 @@ published_at: "2026-12-26T12:47:17-06:00"
 description: "A scanner sees digits. A reviewer sees a member ID, a procedure and a charge. Follow two synthetic claims through the software that connects the two views."
 title: "Reading paper claims"
 hub: true
+redirect_from: /writing/claims/claimlens-aws.html
 ---
 <h1>Reading paper claims</h1>
 <p class="intro">A scanner sees digits. A reviewer sees a member ID, a procedure and a charge. Follow two synthetic claims through the software that connects the two views.</p>
@@ -29,7 +30,3 @@ hub: true
 <li><a href="ub04-series-04-services.html">The missing second row and the $4,260 total</a></li>
 <li><a href="ub04-series-05-payers.html">Two payers, one patient and a hidden space</a></li>
 <li><a href="ub04-series-06-validation.html">When a plausible code needs a second look</a></li></ol>
-<h2>How ClaimLens runs on AWS</h2><figure>
-<a class="zoom" href="images/aws.svg"><img src="images/aws.svg" alt="CloudFront serves the viewer. API Gateway passes jobs to Lambda, and the OCR worker saves results in S3."><span>View full size</span></a>
-<figcaption>The browser receives a job ID while a separate worker reads the claim. The viewer uses that ID to retrieve the result.</figcaption>
-</figure><p><a href="claimlens-aws.html">Follow the job from the browser to the OCR worker and back →</a></p>

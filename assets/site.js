@@ -91,8 +91,8 @@ if (filter) {
   function showArchive() {
     const params = new URLSearchParams(location.search)
     const requested = params.get('topic')
-    order.value = params.get('order') === 'newest' ? 'newest' : 'oldest'
-    list.replaceChildren(...(order.value === 'newest' ? [...articles].reverse() : articles))
+    order.value = params.get('order') === 'oldest' ? 'oldest' : 'newest'
+    list.replaceChildren(...(order.value === 'oldest' ? [...articles].reverse() : articles))
     const topic = buttons.some(b => b.dataset.topic === requested) ? requested : 'all'
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)))
     let total = 0
@@ -113,7 +113,7 @@ if (filter) {
   buttons.forEach(button => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') !== 'true') changeArchive('topic', button.dataset.topic, 'all')
   }))
-  order.addEventListener('change', () => changeArchive('order', order.value, 'oldest'))
+  order.addEventListener('change', () => changeArchive('order', order.value, 'newest'))
   window.addEventListener('popstate', showArchive)
   showArchive()
   filter.hidden = false

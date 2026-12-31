@@ -1,6 +1,8 @@
 ---
 last_modified_at: 2026-12-26 18:00:00 -0600
 tags: [Paper claims, CMS-1500]
+series: From scan to fields
+series_guide: /writing/claims/from-scan-to-fields.html
 part: 4
 layout: claim
 permalink: /writing/claims/scan-series-04-words.html
@@ -10,9 +12,8 @@ title: "How eight digits get a field name"
 ---
 <h1 id="how-eight-digits-get-a-field-name">How eight digits get a field name</h1>
 
-<p class="meta">From scan to fields · Part 4 of 6 · 5 minute read</p>
-
-<p class="previous"><a href="from-scan-to-fields.html">Series introduction</a> · Previous — <a href="scan-series-03-scale.html">One ruler for 68 fields</a></p>
+<p class="meta">5 minute read</p>
+{% include series-nav.html %}
 
 <p>Read the lower panel first. You can probably make out all eight digits. Can you say what they mean without looking at the upper panel?</p>
 
@@ -138,7 +139,3 @@ grid y = ( 856   − 770) / 2714 ≈ 0.0317
 <p>Here’s a quick way to see the limit of the method. Draw one rectangle around the procedure and its charge in box 24. Put a dot at its center. The dot may land in a completely empty column between the two entries. If OCR handed us that rectangle as one word, the grid would have only one point to classify.</p>
 
 <p>The next problem is subtler. Sometimes the point is exactly right and the text still tells us very little. Our Medicare selection came back from Tesseract as <code>Xx</code>. How did those two letters become one answer?</p>
-
-<hr />
-
-<p>Next — <a href="scan-series-05-services.html">Reading an X and keeping a service row together</a></p>

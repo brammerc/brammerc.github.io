@@ -6,10 +6,11 @@ layout: default
 {% if page.date %}<p class="meta">Chris Brammer · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>{% endif %}
 {% include post-tags.html %}
 {{ content }}
+{% if page.part %}
+{% include series-nav.html footer=true %}
+{% elsif page.hub != true %}
 <div class="chapters" role="navigation" aria-label="More in this collection">
-<a href="/writing/claims/">Series guide</a>
-<a href="from-scan-to-fields.html">CMS-1500</a>
-<a href="reading-the-ub04.html">UB-04</a>
-<a href="claimlens-aws.html">AWS walkthrough</a>
+<a href="/writing/claims/">Both claims series</a>
 </div>
+{% endif %}
 </article>
