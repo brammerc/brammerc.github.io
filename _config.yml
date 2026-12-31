@@ -29,7 +29,6 @@ defaults:
       layout: page
 navigation:
   Work: /work/
-  Decisions: /decisions/
   Writing: /archive/
   About: /about/
   Résumé: /resume/

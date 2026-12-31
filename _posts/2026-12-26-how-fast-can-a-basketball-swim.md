@@ -8,7 +8,8 @@ subtitle: If it takes a basketball a minute to go two feet, how much difference 
 author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 6
-tags: [swimming, lane bias]
+tags: [Swimming, Lane bias]
+reading_order: 36
 description: How does World Aquatics test for currents before the swimmers get in the pool? And what can a basketball tell us about the 50-meter freestyle?
 excerpt: I’d like to have you time one more individual in lane 8. You’ll need a stopwatch, a basketball and six liters of water.
 ---

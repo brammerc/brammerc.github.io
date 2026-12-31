@@ -8,7 +8,8 @@ subtitle: If your swimmer was slower coming back in lane 1, would you ask to mov
 author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 5
-tags: [swimming, lane bias]
+tags: [Swimming, Lane bias]
+reading_order: 35
 description: We added 16 competitions to our study of lane bias in Barcelona. What could the distance swimmers tell us about the lanes assigned to the sprinters?
 excerpt: Your swimmer has been assigned to lane 1 for the 50-meter freestyle. The distance swimmers in lane 1 were slower coming back. Before you ask to move her to lane 8, there’s one thing I neglected to tell you.
 ---

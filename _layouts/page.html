@@ -4,6 +4,7 @@ layout: default
 <article class="wrap prose{% if page.series %} series{% endif %}">
 {% if page.section %}<a class="label" href="{{ site.navigation[page.section] | relative_url }}">← {{ page.section }}</a>{% endif %}
 <h1>{{ page.title }}</h1>
-{% if page.date %}<p>Chris Brammer · {{ page.date | date: "%B %d, %Y" }}</p>{% endif %}
+{% if page.date %}<p class="meta">Chris Brammer · {% if page.archived %}Added to archive {% endif %}{{ page.date | date: "%B %-d, %Y" }}</p>
+{% include post-tags.html %}{% endif %}
 {{ content }}
 </article>

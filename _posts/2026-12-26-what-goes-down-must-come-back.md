@@ -8,7 +8,8 @@ subtitle: What could the swimmers in the 1500-meter freestyle tell us about a po
 author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 2
-tags: [swimming, lane bias]
+tags: [Swimming, Lane bias]
+reading_order: 32
 description: At the 2013 World Championships in Barcelona, the direction in which distance swimmers were faster depended on the lane to which they were assigned.
 excerpt: Lotte Friis swam the 13th length of her 1500-meter freestyle in 31.78 seconds. She turned around and swam the 14th in 31.78 seconds. What was so unusual about that?
 ---

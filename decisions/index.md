@@ -1,20 +1,18 @@
 ---
-title: Architecture decisions
-description: Three retrospective architecture decision records on model routing, grounding and serving predictions.
+layout: default
+title: Articles moved
 ---
-
-These are retrospective records of choices in my projects. I’ve included the alternatives I’d compare today and the checks I’d use to catch a bad trade-off.
-
-{% for record in site.data.records %}
-## {{ record.title }}
-{: id="{{ record.id }}" }
-
-**{{ record.id }}** · [Related case study]({{ record.url | relative_url }})
-
-{{ record.context }}
-
-**Decision.** {{ record.decision }}
-
-**Consequences.** {{ record.consequence }}
-
-{% endfor %}
+<section class="wrap prose">
+<h1>These articles have moved</h1>
+<p>Read the decisions in <a href="/work/calllens/">CallLens</a> and <a href="/work/scoring/">Scoring leads in real time</a>, or <a href="/archive/">browse all writing</a>.</p>
+</section>
+<script>
+const targets = new Map([
+  ['#ADR-001', '/work/calllens/#ADR-001'],
+  ['#ADR-002', '/work/calllens/#ADR-002'],
+  ['#ADR-003', '/work/scoring/#ADR-003'],
+  ['#transcript-analysis-and-coaching', '/work/calllens/'],
+  ['#prediction-services', '/work/scoring/']
+])
+location.replace(targets.get(location.hash) || '/archive/')
+</script>

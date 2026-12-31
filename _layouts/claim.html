@@ -2,7 +2,8 @@
 layout: default
 ---
 <article class="wrap prose guide">
-<a class="label" href="{% if page.hub %}/archive/{% else %}/writing/claims/{% endif %}">← {% if page.hub %}All writing{% else %}Reading paper claims{% endif %}</a>
+<a class="label" href="/archive/">← Writing</a>
+{% include post-tags.html %}
 {{ content }}
 <div class="chapters" role="navigation" aria-label="More in this collection">
 <a href="/writing/claims/">Series guide</a>

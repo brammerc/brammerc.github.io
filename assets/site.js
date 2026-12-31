@@ -21,9 +21,9 @@ const dialog = document.querySelector('dialog')
 if (dialog) {
   const field = dialog.querySelector('input')
   const answers = dialog.querySelector('#answers')
-  const pages = ['/work/', '/work/claims/', '/work/calllens/', '/work/scoring/', '/decisions/',
+  const pages = ['/work/',
     '/teaching/', '/resume/', '/about/', '/topics/lanebias/', '/topics/suitbias/', '/archive/', '/connect/',
-    ...JSON.parse(document.getElementById('guide-links').textContent)]
+    ...JSON.parse(document.getElementById('article-links').textContent)]
   let index
   async function passages(url) {
     const response = await fetch(url)
@@ -79,4 +79,34 @@ if (dialog) {
   dialog.querySelectorAll('.examples button').forEach(button => {
     button.onclick = () => {field.value = button.textContent; search()}
   })
+}
+
+const filter = document.querySelector('.topic-filter')
+if (filter) {
+  const buttons = [...filter.querySelectorAll('button')]
+  const articles = document.querySelectorAll('.articles [data-category]')
+  const count = document.querySelector('.roll-count')
+  function showTopic() {
+    const requested = new URLSearchParams(location.search).get('topic')
+    const topic = buttons.some(b => b.dataset.topic === requested) ? requested : 'all'
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)))
+    let total = 0
+    for (const article of articles) {
+      article.hidden = topic !== 'all' && article.dataset.category !== topic
+      if (!article.hidden) total++
+    }
+    count.textContent = total + (total === 1 ? ' article' : ' articles')
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return
+    const url = new URL(location.href)
+    url.hash = ''
+    if (button.dataset.topic === 'all') url.searchParams.delete('topic')
+    else url.searchParams.set('topic', button.dataset.topic)
+    history.pushState(null, '', url)
+    showTopic()
+  }))
+  window.addEventListener('popstate', showTopic)
+  showTopic()
+  filter.hidden = false
 }

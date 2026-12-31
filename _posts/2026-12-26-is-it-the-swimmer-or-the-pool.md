@@ -8,7 +8,8 @@ subtitle: What do you do when swimmers report a current in a temporary competiti
 author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 1
-tags: [swimming, lane bias]
+tags: [Swimming, Lane bias]
+reading_order: 31
 description: Swimmers in Barcelona reported that it was easier to swim toward the finish on one side of the pool. Could we test their observation after the pool was gone?
 excerpt: If a swimmer takes one more stroke going down the pool than she does coming back, what, if anything, does that tell us about the pool?
 ---

@@ -8,7 +8,8 @@ subtitle: What could a swimmer’s lane assignment in the semifinal possibly hav
 author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 3
-tags: [swimming, lane bias]
+tags: [Swimming, Lane bias]
+reading_order: 33
 description: At the 2013 World Championships in Barcelona, what happened to the times of the 50-meter swimmers who changed sides of the pool between rounds?
 excerpt: Two of your swimmers go 25.00 in the semifinals of the 50-meter freestyle. In the final, one goes 24.72 and the other 25.15. What did you tell the first swimmer that you neglected to tell the second?
 ---

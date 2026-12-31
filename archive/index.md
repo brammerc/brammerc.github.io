@@ -1,32 +1,12 @@
 ---
-title: Writing & publications
-description: Illustrated guides to paper claims, software architecture notes and swimming research by Chris Brammer.
+title: Writing
+description: Browse Chris Brammer’s articles on insurance AI, paper claims, machine learning, swimming and sports data.
 ---
 
-For my engineering writing, start with the [architecture decision records](/decisions/) and the [CallLens evaluation plan](/work/calllens/#how-id-evaluate-a-release).
-
-## Reading paper claims
-
-[Explore both illustrated series](/writing/claims/) on the CMS-1500 and UB-04, or [follow a synthetic claim through the AWS demo](/writing/claims/claimlens-aws.html).
-
-- [CMS-1500 · From scan to fields](/writing/claims/from-scan-to-fields.html)
-- [UB-04 · Reading a hospital bill](/writing/claims/reading-the-ub04.html)
-
-## Research essays
-
-I started Swim Performance Analytics to share the methods and questions behind my work in sport.
-
-- [Lane Bias in Elite-Level Swimming · All six essays](/topics/lanebias/#series)
-- [The problem of pool currents]({{ '/topics/lanebias/introduction.html' | relative_url }})
-- [The bodysuit problem]({{ '/topics/suitbias/introduction.html' | relative_url }})
-
 ## Article archive
+{: #article-archive}
 
-{% for post in site.posts %}{% unless post.series == "Lane Bias in Elite-Level Swimming" %}
-[{{ post.title }}]({{ post.url | relative_url }}) · {{ post.date | date: "%B %d, %Y" }}  
-{{ post.description }}
-{% endunless %}
-{% endfor %}
+{% include blog-roll.html %}
 
 ## Selected publications
 {: #publications}

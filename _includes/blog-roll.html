@@ -1,0 +1,38 @@
+{% assign topics = site.posts | group_by_exp: 'post', 'post.tags.first' | sort: 'name' %}
+{% assign days = site.posts | group_by_exp: "post", "post.date | date: '%Y-%m-%d'" %}
+<div class="blog-roll">
+{% unless include.limit %}
+<div class="topic-filter" role="group" aria-label="Filter articles by topic" hidden>
+<button type="button" data-topic="all" aria-pressed="true">All</button>
+{% for topic in topics %}
+<button type="button" data-topic="{{ topic.name | slugify }}" aria-pressed="false">{{ topic.name | escape }}</button>
+{% endfor %}
+</div>
+<p class="roll-count" role="status">{{ site.posts.size }} articles</p>
+{% endunless %}
+<ol class="articles">
+{% assign shown = 0 %}
+{% for day in days %}
+{% assign entries = day.items | sort: "reading_order" %}
+{% for entry in entries %}
+{% if include.limit and shown >= include.limit %}{% break %}{% endif %}
+<li data-category="{{ entry.tags.first | slugify }}">
+<a href="{{ entry.url | relative_url }}">
+{% if include.limit %}
+{% assign art = site.data.features | where: "url", entry.url | first %}
+{% if art %}<img class="post-art {{ art.type }}" src="/assets/{{ art.type }}.svg" alt="">
+{% elsif entry.thumbnail %}<img class="post-art" src="{{ entry.thumbnail }}" alt="">{% endif %}
+{% endif %}
+<div class="article-copy">
+<div class="article-info"><span>{{ entry.tags | join: ' · ' | escape }}{% if entry.part %} · Part {{ entry.part }}{% endif %}</span>
+<time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{% if entry.archived %}Added {% endif %}{{ entry.date | date: "%b %-d, %Y" }}</time></div>
+<h3>{{ entry.title | escape }}</h3>
+<p>{{ entry.description | strip_html | escape }}</p>
+</div>
+</a>
+</li>
+{% assign shown = shown | plus: 1 %}
+{% endfor %}
+{% endfor %}
+</ol>
+</div>

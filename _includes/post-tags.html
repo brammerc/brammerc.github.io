@@ -1,0 +1,3 @@
+{% if page.tags.size > 0 %}
+<div class="post-tags"><a href="/archive/?topic={{ page.tags.first | slugify }}">{{ page.tags.first }}</a>{% for tag in page.tags offset:1 %}<span>{{ tag }}</span>{% endfor %}</div>
+{% endif %}

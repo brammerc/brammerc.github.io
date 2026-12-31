@@ -1,9 +1,13 @@
 ---
+tags: [Swimming, Lane bias]
+reading_order: 4
+archived: true
+thumbnail: /topics/lanebias/pool_current.png
 layout: page
 permalink: /topics/lanebias/introduction.html
 section: Writing
 title: The problem of pool currents
-description: Did some swimmers have an unfair advantage over others?
+description: Could the race results tell us which way the water moved in a pool that had already been dismantled?
 
 ---
 

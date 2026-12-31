@@ -1,13 +1,16 @@
 ---
+tags: [Swimming, Swimsuits]
+reading_order: 5
+archived: true
 layout: page
 permalink: /topics/suitbias/introduction.html
 section: Writing
 title: The bodysuit problem
-description: Were some swimmers advantaged over others?
+description: When swimmers broke record after record, how much credit belonged to their suits?
 
 ---
 
-The development, regulation, administration, and enforcement of competition rules aim to assure, in part, that competitors are afforded an equal opportunity to perform by compensating for or eliminating factors that unfairly advantage some athletes over others. Typically, the onus of ensuring fairness in competition belongs to a sport's governing body, as exemplified by the core objectives stated in its bylaws. For example, a number of international sports organizations address the issue of fairness by aiming to 'promote integrity, ethics, and fair play' (FIFA), to 'provide a fair and drug free sport' (FINA), or to 'promote fair play in sport' (IAAF). How these organizations decide what is and what is not fair is not entirely clear, but a historical perspective seems to suggest these decisions are reactive to the current context in which the sport is contested. Indeed, most modern sports marginally resemble their origins because the rules have been changed to accommodate different skills, equipment, styles of play, etc. In other words, the rules that define and regulate sports contests are not written in stone, and must be continually evaluated and adapted, either to embrace new factors that fundamentally change the performance being contested or to prevent them from biasing the outcomes of competition. 
+The development, regulation, administration, and enforcement of competition rules aim to assure, in part, that competitors are afforded an equal opportunity to perform by compensating for or eliminating factors that unfairly advantage some athletes over others. Typically, the onus of ensuring fairness in competition belongs to a sport's governing body, as exemplified by the core objectives stated in its bylaws. For example, a number of international sports organizations address the issue of fairness by aiming to 'promote integrity, ethics, and fair play' (FIFA), to 'provide a fair and drug free sport' (FINA), or to 'promote fair play in sport' (IAAF). How these organizations decide what is and what is not fair is not entirely clear, but a historical perspective seems to suggest these decisions are reactive to the current context in which the sport is contested. Indeed, most modern sports marginally resemble their origins because the rules have been changed to accommodate different skills, equipment, styles of play, etc. In other words, the rules that define and regulate sports contests are not written in stone, and must be continually evaluated and adapted, either to embrace new factors that fundamentally change the performance being contested or to prevent them from biasing the outcomes of competition.
 
 The causes and or reasons for the onslaught of World and Olympic records in competitive swimming are of interest to both the general public and scientific community. Many relevant questions remain unanswered. Why now? Could this be occurring as a matter of significantly better talent or better training techniques? Or maybe the records are a result of new coaching techniques or enhanced nutrition? Or, is it simply that the technology associated with the new swims suits assists swimmers in a manner that prior to now did not occur?
 
@@ -25,7 +28,7 @@ In this way, it should be possible to answer the question as to whether or not t
 
 
 
-The longitudinal progression of athletic records has been described by best fit curves which can be used to extrapolate future athletic performances. Any subsequent significant deviations from these curves would suggest compelling evidence of cataclysmic changes introduced into the sport. Given anecdotal reports of the performance enhancing effect of the neoprene-laden full-body swimsuits released to the competitive swimming market in 2008, we evaluated past elite swim performances to determine if the new suits biased the 2008 Olympic competition. 
+The longitudinal progression of athletic records has been described by best fit curves which can be used to extrapolate future athletic performances. Any subsequent significant deviations from these curves would suggest compelling evidence of cataclysmic changes introduced into the sport. Given anecdotal reports of the performance enhancing effect of the neoprene-laden full-body swimsuits released to the competitive swimming market in 2008, we evaluated past elite swim performances to determine if the new suits biased the 2008 Olympic competition.
 
 Model predictions for each event at the 2008 Olympic swimming competition were compared to actual performances. The results of the 2008 swimming competition were, in general, exceptionally fast and do not fit the expectations of our mathematical modelling and based upon prior performances. With the exception of the 1996 Games (which resulted in performances that were significantly slower than expected), there is little to no evidence to suggest any pervasive performance enhancing bias existed before 2008 for men or women. Until now, our predictive modelling was largely successful in describing swim performance at the elite level. We conclude that this bias had a dominant role in enhancing performance in a manner that was inconsistent with the natural progression of swim performance observed over the last half century.
 

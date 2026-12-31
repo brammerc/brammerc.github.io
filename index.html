@@ -12,26 +12,17 @@ title: AI Engineering Lead
 </div>
 <div class="machine">{% include stack.svg %}</div>
 </section>
-<section class="wrap block reading">
-<div class="row"><h2>Reading paper claims</h2><a href="/writing/claims/">Series guide →</a></div>
-<div class="pair">
-<a href="/writing/claims/from-scan-to-fields.html"><span class="label">CMS-1500 · 6 parts</span><h3>From scan to fields</h3><p>How does a scanner know that eight digits belong to a patient’s insurance ID? Follow the printed lines to find out.</p></a>
-<a href="/writing/claims/reading-the-ub04.html"><span class="label">UB-04 · 6 parts</span><h3>Reading a hospital bill</h3><p>Five services occupy six rows. See how the software keeps each charge with the right service across a blank line.</p></a>
-</div>
+<section class="wrap block" aria-labelledby="latest">
+<div class="row"><h2 id="latest">Latest writing</h2><a href="/archive/">Article archive →</a></div>
+{% include blog-roll.html limit=4 %}
 </section>
 <section class="wrap block" id="work">
-<div class="row"><h2>Selected work</h2><a href="/work/">View all work <span>→</span></a></div>
-<p>I built a Medicare fraud triage system that helps investigators trace a spike in billing code use to the claims behind it. <a href="/work/#medicare-claims"><u>Explore my insurance AI projects</u> →</a></p>
-{% include cards.html %}
+<div class="row"><h2>Insurance AI projects</h2><a href="/work/">View all work <span>→</span></a></div>
+<p>I built a Medicare fraud triage system that helps investigators trace a spike in billing code use to the claims behind it. I also design assistants that help licensed agents check product rules and find the documents behind them.</p>
 </section>
-<section class="wrap block"><div class="row"><h2>Architecture decisions</h2><a href="/decisions/">All records →</a></div>
-{% for record in site.data.records %}<a class="record" href="/decisions/#{{ record.id }}"><small>{{ record.id }}</small>{{ record.title }}<span>↗</span></a>{% endfor %}
-</section>
-<section class="wrap block"><div class="row"><h2>Research &amp; teaching</h2></div><p>Before I built insurance systems, I coached swimmers. I wanted to know whether a change in technique made someone faster. That question took me from the pool deck to a Ph.D. in human performance.</p>
-<a class="record" href="/topics/lanebias/">Can race splits reveal a pool current?<span>↗</span></a>
+<section class="wrap block"><div class="row"><h2>Teaching</h2></div><p>Before I built insurance systems, I coached swimmers. I wanted to know whether a change in technique made someone faster. That question took me from the pool deck to a Ph.D. in human performance.</p>
 <a class="record" href="/teaching/">Teaching measurement with R at Humboldt State<span>↗</span></a></section>
-{% assign guides = site.pages | where: "layout", "claim" | map: "url" %}
-<script type="application/json" id="guide-links">{{ guides | jsonify }}</script>
+<script type="application/json" id="article-links">{{ site.posts | map: "url" | jsonify }}</script>
 <dialog aria-labelledby="ask-title"><button class="close" aria-label="Close">×</button><h2 id="ask-title">Search my work</h2><p>Search my projects, writing and experience. Matches are excerpts from this site, retrieved in your browser.</p>
 <form><input required type="search" aria-label="Question" placeholder="What have you built with AWS?"><button class="button dark">Search</button></form>
 <div class="examples"><button>How did you save 40 hours?</button><button>What have you built with AgentCore?</button><button>What did you teach?</button></div>
