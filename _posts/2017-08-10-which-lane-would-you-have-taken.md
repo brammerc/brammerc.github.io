@@ -1,7 +1,7 @@
 ---
+last_modified_at: 2026-12-26 18:00:00 -0600
 layout: page
 permalink: /writing/lane-bias/which-lane-would-you-have-taken/
-date: 2026-12-26 12:05:00 -0600
 section: Writing
 title: Which Lane Would You Have Taken?
 subtitle: If your swimmer was slower coming back in lane 1, would you ask to move her to lane 8?
@@ -9,7 +9,6 @@ author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 5
 tags: [Swimming, Lane bias]
-reading_order: 35
 description: We added 16 competitions to our study of lane bias in Barcelona. What could the distance swimmers tell us about the lanes assigned to the sprinters?
 excerpt: Your swimmer has been assigned to lane 1 for the 50-meter freestyle. The distance swimmers in lane 1 were slower coming back. Before you ask to move her to lane 8, there’s one thing I neglected to tell you.
 ---

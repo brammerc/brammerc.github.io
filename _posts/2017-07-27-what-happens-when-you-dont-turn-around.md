@@ -1,7 +1,7 @@
 ---
+last_modified_at: 2026-12-26 18:00:00 -0600
 layout: page
 permalink: /writing/lane-bias/what-happens-when-you-dont-turn-around/
-date: 2026-12-26 12:03:00 -0600
 section: Writing
 title: What Happens When You Don’t Turn Around?
 subtitle: What could a swimmer’s lane assignment in the semifinal possibly have to do with how fast she swam in the final?
@@ -9,7 +9,6 @@ author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 3
 tags: [Swimming, Lane bias]
-reading_order: 33
 description: At the 2013 World Championships in Barcelona, what happened to the times of the 50-meter swimmers who changed sides of the pool between rounds?
 excerpt: Two of your swimmers go 25.00 in the semifinals of the 50-meter freestyle. In the final, one goes 24.72 and the other 25.15. What did you tell the first swimmer that you neglected to tell the second?
 ---

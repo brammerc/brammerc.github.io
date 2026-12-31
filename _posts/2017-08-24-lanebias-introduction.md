@@ -1,8 +1,6 @@
 ---
+last_modified_at: 2026-12-30 18:00:00 -0600
 tags: [Swimming, Lane bias]
-reading_order: 4
-archived: true
-thumbnail: /topics/lanebias/pool_current.png
 layout: page
 permalink: /topics/lanebias/introduction.html
 section: Writing

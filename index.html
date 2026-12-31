@@ -12,13 +12,14 @@ title: AI Engineering Lead
 </div>
 <div class="machine">{% include stack.svg %}</div>
 </section>
-<section class="wrap block" aria-labelledby="latest">
-<div class="row"><h2 id="latest">Latest writing</h2><a href="/archive/">Article archive →</a></div>
-{% include blog-roll.html limit=4 %}
+<section class="wrap block" id="work" aria-labelledby="selected-work">
+<div class="row"><h2 id="selected-work">Selected Work</h2><a href="/work/">View all work <span>→</span></a></div>
+{% include cards.html %}
 </section>
-<section class="wrap block" id="work">
-<div class="row"><h2>Insurance AI projects</h2><a href="/work/">View all work <span>→</span></a></div>
-<p>I built a Medicare fraud triage system that helps investigators trace a spike in billing code use to the claims behind it. I also design assistants that help licensed agents check product rules and find the documents behind them.</p>
+<section class="wrap block" aria-labelledby="latest">
+<div class="row"><h2 id="latest">Latest Writing</h2><a href="/archive/">Article archive →</a></div>
+{% assign featured_urls = site.data.features | map: "url" %}
+{% include blog-roll.html limit=4 exclude=featured_urls %}
 </section>
 <section class="wrap block"><div class="row"><h2>Teaching</h2></div><p>Before I built insurance systems, I coached swimmers. I wanted to know whether a change in technique made someone faster. That question took me from the pool deck to a Ph.D. in human performance.</p>
 <a class="record" href="/teaching/">Teaching measurement with R at Humboldt State<span>↗</span></a></section>

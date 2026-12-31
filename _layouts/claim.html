@@ -3,6 +3,7 @@ layout: default
 ---
 <article class="wrap prose guide">
 <a class="label" href="/archive/">← Writing</a>
+{% if page.date %}<p class="meta">Chris Brammer · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>{% endif %}
 {% include post-tags.html %}
 {{ content }}
 <div class="chapters" role="navigation" aria-label="More in this collection">

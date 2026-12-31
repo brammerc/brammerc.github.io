@@ -84,10 +84,15 @@ if (dialog) {
 const filter = document.querySelector('.topic-filter')
 if (filter) {
   const buttons = [...filter.querySelectorAll('button')]
-  const articles = document.querySelectorAll('.articles [data-category]')
+  const list = document.querySelector('.articles')
+  const articles = [...list.querySelectorAll('[data-category]')]
+  const order = document.querySelector('.roll-tools select')
   const count = document.querySelector('.roll-count')
-  function showTopic() {
-    const requested = new URLSearchParams(location.search).get('topic')
+  function showArchive() {
+    const params = new URLSearchParams(location.search)
+    const requested = params.get('topic')
+    order.value = params.get('order') === 'newest' ? 'newest' : 'oldest'
+    list.replaceChildren(...(order.value === 'newest' ? [...articles].reverse() : articles))
     const topic = buttons.some(b => b.dataset.topic === requested) ? requested : 'all'
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)))
     let total = 0
@@ -97,16 +102,20 @@ if (filter) {
     }
     count.textContent = total + (total === 1 ? ' article' : ' articles')
   }
-  buttons.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return
+  function changeArchive(key, value, fallback) {
     const url = new URL(location.href)
     url.hash = ''
-    if (button.dataset.topic === 'all') url.searchParams.delete('topic')
-    else url.searchParams.set('topic', button.dataset.topic)
+    if (value === fallback) url.searchParams.delete(key)
+    else url.searchParams.set(key, value)
     history.pushState(null, '', url)
-    showTopic()
+    showArchive()
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') !== 'true') changeArchive('topic', button.dataset.topic, 'all')
   }))
-  window.addEventListener('popstate', showTopic)
-  showTopic()
+  order.addEventListener('change', () => changeArchive('order', order.value, 'oldest'))
+  window.addEventListener('popstate', showArchive)
+  showArchive()
   filter.hidden = false
+  order.hidden = false
 }

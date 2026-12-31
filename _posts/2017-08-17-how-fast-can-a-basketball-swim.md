@@ -1,7 +1,7 @@
 ---
+last_modified_at: 2026-12-30 18:00:00 -0600
 layout: page
 permalink: /writing/lane-bias/how-fast-can-a-basketball-swim/
-date: 2026-12-26 12:06:00 -0600
 section: Writing
 title: How Fast Can a Basketball Swim?
 subtitle: If it takes a basketball a minute to go two feet, how much difference could the movement of the water possibly make to a swimmer who goes 50 meters in 22 seconds?
@@ -9,7 +9,6 @@ author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 6
 tags: [Swimming, Lane bias]
-reading_order: 36
 description: How does World Aquatics test for currents before the swimmers get in the pool? And what can a basketball tell us about the 50-meter freestyle?
 excerpt: I’d like to have you time one more individual in lane 8. You’ll need a stopwatch, a basketball and six liters of water.
 ---
@@ -40,7 +39,7 @@ If you recall, by the time Andrew Cornett, Joel Stager and I got around to inves
 
 Given the opportunity to get to the pool a little earlier, how might we have gone about answering the question?
 
-For those of you of the opinion that I’ve taken considerable liberties with the manner in which one goes about testing a World Championship pool for currents, I’d refer you to [Part Two, Section 15.11.2 of the World Aquatics Competition Regulations](https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf#page=73).
+For those of you of the opinion that I’ve taken considerable liberties with the manner in which one goes about testing a World Championship pool for currents, I’d refer you to [Part Two, Section 15.11.2 of the November 2026 World Aquatics Competition Regulations](https://resources.fina.org/fina/document/2026/11/26/a63658dd-6078-4ef8-ab2a-2da081347f6b/_2026-11-26_World-Aquatics_CR.pdf#page=73).
 
 You’ll find both the basketball and the six liters of water in the rule book!
 

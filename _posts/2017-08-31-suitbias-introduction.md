@@ -1,7 +1,6 @@
 ---
+last_modified_at: 2026-12-30 18:00:00 -0600
 tags: [Swimming, Swimsuits]
-reading_order: 5
-archived: true
 layout: page
 permalink: /topics/suitbias/introduction.html
 section: Writing

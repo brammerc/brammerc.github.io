@@ -1,7 +1,7 @@
 ---
+last_modified_at: 2026-12-26 18:00:00 -0600
 layout: page
 permalink: /writing/lane-bias/is-it-the-swimmer-or-the-pool/
-date: 2026-12-26 12:01:00 -0600
 section: Writing
 title: Is It the Swimmer or the Pool?
 subtitle: What do you do when swimmers report a current in a temporary competition pool and, by the time you can investigate, the pool has been dismantled?
@@ -9,7 +9,6 @@ author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 1
 tags: [Swimming, Lane bias]
-reading_order: 31
 description: Swimmers in Barcelona reported that it was easier to swim toward the finish on one side of the pool. Could we test their observation after the pool was gone?
 excerpt: If a swimmer takes one more stroke going down the pool than she does coming back, what, if anything, does that tell us about the pool?
 ---

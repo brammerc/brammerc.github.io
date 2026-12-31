@@ -1,7 +1,7 @@
 ---
+last_modified_at: 2026-12-26 18:00:00 -0600
 layout: page
 permalink: /writing/lane-bias/eleven-medals-to-one/
-date: 2026-12-26 12:04:00 -0600
 section: Writing
 title: Eleven Medals to One
 subtitle: How can you take half the medals out of the count and still be ten medals behind?
@@ -9,7 +9,6 @@ author: chris_brammer
 series: Lane Bias in Elite-Level Swimming
 part: 4
 tags: [Swimming, Lane bias]
-reading_order: 34
 description: In the eight 50-meter finals in Barcelona, swimmers in lanes 6–8 won 11 medals. Swimmers in lanes 1–3 won one. What happened in lanes 4 and 5?
 excerpt: I’ll give you six of the eight swimmers in each of the 50-meter finals at the World Championships. I’ll take the other two. Whoever’s swimmers win the most medals wins. Interested?
 ---

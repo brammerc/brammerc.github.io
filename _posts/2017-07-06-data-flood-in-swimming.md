@@ -5,9 +5,8 @@ title: The need for data scientists in sport
 subtitle: Data is the new gold
 author: chris_brammer
 excerpt: The dawning of the information-technology revolution and globalization, which can be characterized by exponential growth in data being generated, stored, and shared on a daily basis, has led modern sport organizations to invest
-description: This post describes the rise in data generated in sport, thus leading to an increase in demand for people with the skills to extract valuable information from data.
+description: What can a coach do with more performance data than anyone on the staff has time to analyze?
 tags: [Sports data, Moneyball]
-reading_order: 1
 image: data_growth.png
 comments: true
 ---
